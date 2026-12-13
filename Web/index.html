@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Aesthetic Mode" />
+  <title>Aesthetic Mode ON — Workout & Metrics Tracker</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #141821;
+      --surface-2: #1c2230;
+      --border: #262e40;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #e11d48;
+      --accent-soft: rgba(225, 29, 72, 0.16);
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.15);
+      --cyan: #06b6d4;
+      --cyan-soft: rgba(6, 182, 212, 0.15);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.16);
+      --radius: 14px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 13, 18, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + var(--safe-top)) 16px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand { display: flex; flex-direction: column; }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .brand-dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+    .brand-sub { font-size: 11px; color: var(--muted); }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .pill-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pill-btn.active-timer {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #fda4af;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px 14px calc(92px + var(--safe-bottom));
+    }
+
+    .tab-view { display: none; }
+    .tab-view.active { display: block; }
+
+    /* Cycle Strip */
+    .cycle-card {
+      background: linear-gradient(135deg, #171c28 0%, #121620 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .cycle-info strong { font-size: 14px; display: block; }
+    .cycle-info span { font-size: 12px; color: var(--muted); }
+    .cycle-controls { display: flex; align-items: center; gap: 6px; }
+    .mini-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mini-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .mini-btn.green {
+      background: var(--green);
+      border-color: var(--green);
+      color: #052e16;
+    }
+
+    /* Day Selector Pills */
+    .day-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .day-scroll::-webkit-scrollbar { display: none; }
+
+    .day-pill {
+      flex: 0 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 8px 13px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+    .day-pill .d-num { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; }
+    .day-pill .d-name { font-size: 12px; font-weight: 600; color: var(--text); margin-top: 2px; }
+    .day-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .day-pill.active .d-num { color: #fda4af; }
+    .day-pill.done {
+      border-color: var(--green);
+    }
+
+    /* Day Hero */
+    .day-hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .day-hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .day-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+    .day-hero h2 { margin: 0 0 4px; font-size: 19px; }
+    .day-hero p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    .progress-wrap { margin-top: 12px; }
+    .progress-meta {
+      display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 5px;
+    }
+    .progress-bar {
+      height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; background: linear-gradient(90deg, var(--accent), var(--gold)); border-radius: 999px; transition: width 0.25s ease;
+    }
+
+    /* Phase Headers */
+    .phase-header {
+      margin: 16px 0 8px;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .phase-warmup { background: var(--gold-soft); color: #fcd34d; border-left: 4px solid var(--gold); }
+    .phase-main { background: var(--accent-soft); color: #fda4af; border-left: 4px solid var(--accent); }
+    .phase-cooldown { background: var(--cyan-soft); color: #67e8f9; border-left: 4px solid var(--cyan); }
+
+    /* Exercise Card */
+    .ex-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      transition: border-color 0.15s ease, opacity 0.15s ease;
+    }
+    .ex-card.checked {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.05);
+    }
+
+    .ex-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+    }
+
+    .ex-check {
+      flex: 0 0 24px;
+      width: 24px;
+      height: 24px;
+      margin-top: 2px;
+      border-radius: 7px;
+      border: 2px solid var(--muted);
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 900;
+    }
+    .ex-card.checked .ex-check {
+      background: var(--green);
+      border-color: var(--green);
+      color: #052e16;
+    }
+
+    .ex-body { flex: 1; min-width: 0; }
+    .ex-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ex-name { font-size: 15px; font-weight: 700; }
+    .ex-card.checked .ex-name { text-decoration: line-through; color: var(--muted); }
+    .ex-prescription {
+      font-size: 12px;
+      font-weight: 800;
+      color: #fcd34d;
+      background: var(--surface-2);
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .ex-cue {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+    .ex-last-badge {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #67e8f9;
+      background: var(--cyan-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .ex-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.4fr;
+      gap: 7px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .ex-inputs input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 13px;
+    }
+    .ex-inputs input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .complete-bar {
+      margin-top: 16px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-full {
+      flex: 1;
+      min-width: 160px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: none;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+
+    /* Cards & Forms for Metrics, Logs, Backup */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 14px;
+    }
+    .panel h3 { margin: 0 0 10px; font-size: 16px; }
+    .panel p.sub { margin: -4px 0 12px; font-size: 12.5px; color: var(--muted); }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .field input, .field textarea, .field select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 9px 10px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px;
+      text-align: center;
+    }
+    .stat-val { font-size: 19px; font-weight: 800; }
+    .stat-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .list-item {
+      border-top: 1px solid var(--border);
+      padding: 10px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .list-item:first-child { border-top: none; padding-top: 0; }
+    .list-item strong { display: block; font-size: 14px; }
+    .list-item span { font-size: 12px; color: var(--muted); }
+    .del-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: #fda4af;
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .chart-box {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 50;
+      background: rgba(15, 18, 26, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      padding: 8px 8px calc(8px + var(--safe-bottom));
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 5px 4px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-btn svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 2; }
+    .nav-btn.active { color: var(--accent); background: var(--accent-soft); }
+
+    /* Rest Timer Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(0, 0, 0, 0.68);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-radius: 20px 20px 0 0;
+      padding: 18px 18px calc(22px + var(--safe-bottom));
+    }
+    .timer-display {
+      font-size: 52px;
+      font-weight: 900;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      margin: 10px 0 14px;
+      color: #fff;
+    }
+    .preset-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: calc(64px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--green);
+      color: #052e16;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      z-index: 100;
+      display: none;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+
+    /* Print Styles (Native iOS Print -> Save as PDF) */
+    @media print {
+      body { background: #fff !important; color: #111 !important; font-size: 11px; }
+      .topbar, .bottom-nav, .cycle-card, .day-scroll, .complete-bar, .ex-inputs, .modal-backdrop, .toast, #tab-metrics, #tab-logs, #tab-backup { display: none !important; }
+      #tab-workout { display: block !important; }
+      main { padding: 0 !important; max-width: 100% !important; }
+      .day-hero, .ex-card { background: #fff !important; border: 1px solid #cbd5e1 !important; color: #111 !important; break-inside: avoid; }
+      .ex-cue, .day-hero p { color: #334155 !important; }
+      .ex-prescription { background: #f1f5f9 !important; color: #0f172a !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="toast" id="toast">Saved!</div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-title"><span class="brand-dot"></span>AESTHETIC MODE ON</div>
+    <div class="brand-sub">My Bollywood Body • 10-Day Cycle Tracker</div>
+  </div>
+  <div class="header-actions">
+    <button class="pill-btn" id="timerTriggerBtn" onclick="openTimerModal()">
+      <span>⏱</span><span id="timerHeaderLabel">Rest</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- TAB 1: WORKOUT -->
+  <section id="tab-workout" class="tab-view active">
+    <div class="cycle-card">
+      <div class="cycle-info">
+        <strong id="cycleTitle">Cycle 1 • Program Day 1 of 10</strong>
+        <span>10 days straight → 2 days rest → repeat cycle</span>
+      </div>
+      <div class="cycle-controls">
+        <button class="mini-btn" onclick="stepCycle(-1)">−</button>
+        <button class="mini-btn primary" onclick="stepCycle(1)">Next Day</button>
+      </div>
+    </div>
+
+    <div class="day-scroll" id="daySelector"></div>
+    <div id="workoutContainer"></div>
+  </section>
+
+  <!-- TAB 2: BODY METRICS -->
+  <section id="tab-metrics" class="tab-view">
+    <div class="stat-row" id="metricStats"></div>
+
+    <div class="panel">
+      <h3>Weight Trend</h3>
+      <p class="sub">Logged bodyweight history across your Aesthetic Mode cycles</p>
+      <div class="chart-box" id="weightChart"></div>
+    </div>
+
+    <div class="panel">
+      <h3>Log Body Metrics</h3>
+      <div class="form-grid">
+        <div class="field"><label>Date</label><input type="date" id="m-date" /></div>
+        <div class="field"><label>Weight (kg)</label><input type="number" step="0.1" id="m-weight" placeholder="74.5" /></div>
+        <div class="field"><label>Body Fat (%)</label><input type="number" step="0.1" id="m-bf" placeholder="14.0" /></div>
+        <div class="field"><label>Waist (cm)</label><input type="number" step="0.1" id="m-waist" placeholder="80.0" /></div>
+        <div class="field"><label>Chest (cm)</label><input type="number" step="0.1" id="m-chest" placeholder="102.0" /></div>
+        <div class="field"><label>Arms (cm)</label><input type="number" step="0.1" id="m-arms" placeholder="38.5" /></div>
+      </div>
+      <div style="margin-top:12px;">
+        <button class="btn-full btn-primary" onclick="saveMetric()">Save Measurement</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Measurement History</h3>
+      <div id="metricsList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: WORKOUT LOGS -->
+  <section id="tab-logs" class="tab-view">
+    <div class="stat-row" id="logStats"></div>
+    <div class="panel">
+      <h3>Completed Sessions</h3>
+      <p class="sub">Tap "Complete &amp; Log Workout" at the bottom of any workout day to archive your weights and volume.</p>
+      <div id="logsList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: BACKUP & RESTORE -->
+  <section id="tab-backup" class="tab-view">
+    <div class="panel">
+      <h3>Export Backup (Recommended)</h3>
+      <p class="sub">Your logs auto-save natively inside the app (and survive sideload refreshes). Export a JSON backup anytime to keep a copy in iCloud Drive / Files.</p>
+      <div style="display:flex; flex-direction:column; gap:9px;">
+        <button class="btn-full btn-primary" onclick="exportBackupJSON()">⬇ Export Full Backup (.json)</button>
+        <button class="btn-full btn-secondary" onclick="copyBackupJSON()">📋 Copy Backup Code to Clipboard</button>
+        <button class="btn-full btn-secondary" onclick="exportLogsCSV()">📊 Export Workout Logs (.csv)</button>
+        <button class="btn-full btn-secondary" onclick="triggerNativePrint()">🖨 Print / Save Current Day as PDF</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Restore From Backup</h3>
+      <p class="sub">Import a previously exported `.json` file or paste your backup code below to restore all metrics, weights, and workout history.</p>
+      <div class="field" style="margin-bottom:10px;">
+        <label>Select Backup File (.json)</label>
+        <input type="file" id="restoreFileInput" accept=".json,application/json" onchange="handleRestoreFile(event)" />
+      </div>
+      <div class="field" style="margin-bottom:10px;">
+        <label>Or Paste Backup JSON Code</label>
+        <textarea id="restorePasteBox" rows="4" placeholder='{"version":1,"cycle":1,...}'></textarea>
+      </div>
+      <button class="btn-full btn-primary" onclick="restoreFromPaste()">♻ Restore Pasted Backup</button>
+    </div>
+
+    <div class="panel">
+      <h3>Reset</h3>
+      <p class="sub">Clear current checkboxes for today or wipe all stored data.</p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="mini-btn" onclick="clearTodayChecks()">Clear Today's Checks</button>
+        <button class="mini-btn" style="color:#fda4af;" onclick="wipeAllData()">Factory Reset All Data</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Rest Timer Modal -->
+<div class="modal-backdrop" id="timerModal" onclick="if(event.target===this) closeTimerModal()">
+  <div class="modal-sheet">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <strong style="font-size:16px;">Rest Timer</strong>
+      <button class="mini-btn" onclick="closeTimerModal()">Close</button>
+    </div>
+    <div class="timer-display" id="timerDisplay">00:30</div>
+    <div class="preset-row">
+      <button class="mini-btn" onclick="startTimer(30)">30s</button>
+      <button class="mini-btn" onclick="startTimer(45)">45s</button>
+      <button class="mini-btn" onclick="startTimer(60)">60s</button>
+      <button class="mini-btn" onclick="startTimer(90)">90s</button>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button class="btn-full btn-secondary" onclick="stopTimer()">Stop / Reset</button>
+      <button class="btn-full btn-primary" onclick="addTimer(15)">+15 Sec</button>
+    </div>
+  </div>
+</div>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-tab="workout" onclick="switchTab('workout', this)">
+    <svg viewBox="0 0 24 24"><path d="M6.5 6.5h11M6.5 17.5h11M4 9v6M20 9v6M8 6v12M16 6v12"/></svg>
+    <span>Workout</span>
+  </button>
+  <button class="nav-btn" data-tab="metrics" onclick="switchTab('metrics', this)">
+    <svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+    <span>Metrics</span>
+  </button>
+  <button class="nav-btn" data-tab="logs" onclick="switchTab('logs', this)">
+    <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+    <span>Logs</span>
+  </button>
+  <button class="nav-btn" data-tab="backup" onclick="switchTab('backup', this)">
+    <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+    <span>Backup</span>
+  </button>
+</nav>
+
+<script>
+const PROGRAM = [
+  {
+    day: 1,
+    short: "Chest & Tri",
+    title: "Chest & Triceps Workout",
+    focus: "High-volume push split targeting full chest coverage, striations, and tricep mass.",
+    phases: [
+      {
+        type: "warmup", label: "Phase 1 — Warm-Up",
+        exercises: [
+          { id: "d1_1", name: "High Knees", sets: "4 Sets × 50 Reps", cue: "30s rest between sets after stretching to elevate heart rate." }
+        ]
+      },
+      {
+        type: "main", label: "Phase 2 — Main Program (Chest & Triceps)",
+        exercises: [
+          { id: "d1_2", name: "Push-Ups", sets: "50 Reps Total", cue: "Pre-exhaust the chest in as many sets as needed with strict form." },
+          { id: "d1_3", name: "Cross Cable Fly", sets: "5 Sets × 20 Reps", cue: "High-rep pump; focus on full chest stretch and tight inner squeeze." },
+          { id: "d1_4", name: "Flat Bench Press", sets: "4 Sets × 8 Reps", cue: "3-Sec Negative — lower the bar slowly for a full 3-second count." },
+          { id: "d1_5", name: "Flat Dumbbell Press", sets: "3 Sets × 12 Reps", cue: "Controlled tempo; drive up without clanging dumbbells at the top." },
+          { id: "d1_6", name: "Incline Dumbbell Press", sets: "4 Sets × 12 Reps", cue: "Upper chest focus; keep shoulder blades retracted on the bench." },
+          { id: "d1_7", name: "Tricep Rope Pushdown", sets: "5 Sets × 15 Reps", cue: "Flare/open the rope wide at the bottom for peak tricep contraction." },
+          { id: "d1_8", name: "Tricep Barbell Press", sets: "4 Sets × 8–10 Reps", cue: "Close-grip compound movement for overall tricep thickness." },
+          { id: "d1_9", name: "Seated Dumbbell Extension", sets: "4 Sets × 12–15 Reps", cue: "3-Sec Negative — lower behind head slowly to stretch the long head." }
+        ]
+      },
+      {
+        type: "cooldown", label: "Phase 3 — Finisher & Cooldown",
+        exercises: [
+          { id: "d1_10", name: "High Knees (Finisher)", sets: "4 Sets × 50 Reps", cue: "Final metabolic spike; 30s rest between sets." },
+          { id: "d1_11", name: "Post-Workout Cardio", sets: "15 Mins Mild", cue: "Mild treadmill walk/bike + chest & tricep stretching." }
+        ]
+      }
+    ]
+  },
+  {
+    day: 2,
+    short: "Back & Bi",
+    title: "Back & Biceps Workout",
+    focus: "Pull-day split emphasizing lat spread, eccentric control, and mind-muscle bicep connection.",
+    phases: [
+      {
+        type: "warmup", label: "Phase 1 — Warm-Up",
+        exercises: [
+          { id: "d2_1", name: "High Knees", sets: "4 Sets × 50 Reps", cue: "Focus on breathing and stay active to keep heart rate elevated." }
+        ]
+      },
+      {
+        type: "main", label: "Phase 2 — Main Program (Back & Biceps)",
+        exercises: [
+          { id: "d2_2", name: "Pull-Ups", sets: "50 Reps Total", cue: "Pre-exhaust back in sets of 5–10; squeeze at top and fully stretch lats at bottom." },
+          { id: "d2_3", name: "Reverse Grip Lat Pulldown", sets: "5 Sets × 8 Reps", cue: "3-Sec Negative — chest out, slight lean back, pull down & count 3 full seconds up." },
+          { id: "d2_4", name: "Standing Rope Pullovers", sets: "5 Sets × 15 Reps", cue: "Chest out; squeeze down firmly and spread the lats completely on the stretch." },
+          { id: "d2_5", name: "Wide Grip Seated Row", sets: "4 Sets × 12–15 Reps", cue: "Underhand wide bar grip; lean forward slightly to stretch lats without rounding lower back." },
+          { id: "d2_6", name: "Dumbbell Row", sets: "4 Sets × 15–20 Reps", cue: "Glutes out; allow slight natural torso play so your lats fully stretch and spread each rep." },
+          { id: "d2_7", name: "Barbell Curl", sets: "5 Sets × 10 Reps", cue: "Medium grip, chest out; slow tempo focusing on peak squeeze and full stretch." },
+          { id: "d2_8", name: "Low Pulley Rope Hammer Curl", sets: "3 Sets × 20 Reps", cue: "Strict 2-sec up / 2-sec down tempo hitting brachialis, short head, and long head." },
+          { id: "d2_9", name: "Spider Curls", sets: "4 Sets × 12–15 Reps", cue: "Medium grip, elbows locked (no swinging); identical slow speed up and down." }
+        ]
+      },
+      {
+        type: "cooldown", label: "Phase 3 — Finisher & Cooldown",
+        exercises: [
+          { id: "d2_10", name: "High Knees (Finisher)", sets: "4 Sets × 50 Reps", cue: "Final heart-rate elevation before cooldown cardio." },
+          { id: "d2_11", name: "Post-Workout Cardio", sets: "20 Mins Mild", cue: "Treadmill walk, bike, StairMaster, or elliptical (add 5 mins each day)." }
+        ]
+      }
+    ]
+  },
+  {
+    day: 3,
+    short: "Shoulders & Abs",
+    title: "Shoulders & Abs Workout",
+    focus: "3D round-shoulder development hitting all three deltoid heads plus core definition.",
+    phases: [
+      {
+        type: "warmup", label: "Phase 1 — Warm-Up",
+        exercises: [
+          { id: "d3_1", name: "High Knees", sets: "4 Sets × 50 Reps", cue: "Do static/dynamic stretching first, then 50 high knees + short rest × 4." }
+        ]
+      },
+      {
+        type: "main", label: "Phase 2 — Main Program (Shoulders & Abs)",
+        exercises: [
+          { id: "d3_2", name: "Seated Arnold Press", sets: "5 Sets × 20 Reps", cue: "Match elbow depth to shoulder flexibility; avoid forcing depth if joints feel tight." },
+          { id: "d3_3", name: "Alternate Front Raises", sets: "3 Sets × 20 Reps", cue: "Core & chest tight, light-to-moderate weight, zero swinging; control both up and down." },
+          { id: "d3_4", name: "Lateral Side Raises", sets: "3 Sets × 20 Reps", cue: "Tilt dumbbells down ~10%; raise and lower slowly on the exact same path." },
+          { id: "d3_5", name: "Bent-Over Delt Fly", sets: "3 Sets × 20 Reps", cue: "3-Sec Negative — bend low, squeeze rear delts at top, lower slowly for 3 seconds." },
+          { id: "d3_6", name: "Barbell Push Press", sets: "5 Sets × 12 Reps", cue: "Elbows tucked; extend arms fully overhead and slightly back with head through." },
+          { id: "d3_7", name: "Plank Hold", sets: "3 Sets × 1 Min", cue: "Feet closed, weight on elbows, hips slightly raised, squeeze abs hard; 20–25s rest." },
+          { id: "d3_8", name: "Curl-Ups", sets: "3 Sets × 15 Reps", cue: "Knees bent, hands reaching up; slow crunch, squeeze and exhale at top." },
+          { id: "d3_9", name: "Hanging Leg Raises", sets: "3 Sets × 15 Reps", cue: "3-Sec Negative lowering; bend knees slightly if straight legs are too challenging." }
+        ]
+      },
+      {
+        type: "cooldown", label: "Phase 3 — Cooldown",
+        exercises: [
+          { id: "d3_10", name: "Cardio & Shoulder Stretch", sets: "20–25 Mins", cue: "Moderate cardio + shoulder mobility and core stretching." }
+        ]
+      }
+    ]
+  },
+  {
+    day: 4,
+    short: "Legs & Calves",
+    title: "Legs & Calves Workout",
+    focus: "High-volume lower-body conditioning for quad separation, hamstring sweep, and sculpted calves.",
+    phases: [
+      {
+        type: "warmup", label: "Phase 1 — Warm-Up",
+        exercises: [
+          { id: "d4_1", name: "High Knees", sets: "4 Sets × 50 Reps", cue: "Warm up hips, knees, and ankles thoroughly before loading." }
+        ]
+      },
+      {
+        type: "main", label: "Phase 2 — Main Program (Legs)",
+        exercises: [
+          { id: "d4_2", name: "Leg Extensions", sets: "6 Sets × 20 Reps", cue: "High-rep quad pre-exhaust; squeeze firmly at full knee extension." },
+          { id: "d4_3", name: "Leg Curl", sets: "3 Sets × 15 Reps", cue: "3-Sec Tempo — deliberate 3-second curl and controlled stretch for hamstrings." },
+          { id: "d4_4", name: "Stiff-Leg Deadlifts", sets: "5 Sets × 15 Reps", cue: "Maintain neutral spine; hinge at hips to maximize hamstring stretch." },
+          { id: "d4_5", name: "Barbell Squats", sets: "8 Sets × 20 Reps", cue: "High-rep endurance squats — pace breathing and maintain crisp depth across all 8 sets." },
+          { id: "d4_6", name: "Leg Press", sets: "5 Sets × 12–15 Reps", cue: "Controlled descent; avoid locking out knees at the top." }
+        ]
+      },
+      {
+        type: "cooldown", label: "Phase 3 — Calves Finisher & Cooldown",
+        exercises: [
+          { id: "d4_7", name: "Standing Calf Raises", sets: "5 Sets × 20 Reps", cue: "3-Sec Pause — hold peak contraction for a full 3 seconds at the top of every rep." },
+          { id: "d4_8", name: "Cooldown Walk & Stretch", sets: "25–30 Mins", cue: "Light walk + thorough quad, hamstring, glute, and calf stretching." }
+        ]
+      }
+    ]
+  },
+  {
+    day: 5,
+    short: "Chest & Back",
+    title: "Chest & Back Workout",
+    focus: "Antagonist upper-body push/pull split targeting every chest angle and complete back density.",
+    phases: [
+      {
+        type: "warmup", label: "Phase 1 — Warm-Up",
+        exercises: [
+          { id: "d5_1", name: "High Knees", sets: "4 Sets × 50 Reps", cue: "30s rest between sets to elevate heart rate before heavy upper-body volume." }
+        ]
+      },
+      {
+        type: "main", label: "Phase 2 — Main Program (Chest & Back)",
+        exercises: [
+          { id: "d5_2", name: "Flat Dumbbell Fly", sets: "3 Sets × 12–15 Reps", cue: "Slight elbow bend; focus on wide chest stretch and controlled squeeze." },
+          { id: "d5_3", name: "Incline Dumbbell Fly", sets: "3 Sets × 12–15 Reps", cue: "Upper-pectoral isolation; keep tension continuous." },
+          { id: "d5_4", name: "Incline Bench Press", sets: "5 Sets × 8 Reps", cue: "Heavier compound lift targeting upper chest thickness." },
+          { id: "d5_5", name: "Decline Bench Press", sets: "5 Sets × 20/15/12/10/8", cue: "Pyramid progression — increase load as reps drop each set." },
+          { id: "d5_6", name: "Lat Pulldown", sets: "4 Sets × 10–12 Reps", cue: "Pull elbows down toward ribs; full overhead lat stretch." },
+          { id: "d5_7", name: "Seated Row", sets: "5 Sets × 12–15 Reps", cue: "Squeeze shoulder blades cleanly without swinging lower back." },
+          { id: "d5_8", name: "Barbell Row", sets: "5 Sets × 15 Reps", cue: "Flat back hinge; drive elbows back for mid-back thickness." },
+          { id: "d5_9", name: "One-Arm Dumbbell Row", sets: "3 Sets × 12–15 Reps", cue: "Unilateral lat sweep — full stretch and squeeze each arm." }
+        ]
+      },
+      {
+        type: "cooldown", label: "Phase 3 — Cooldown",
+        exercises: [
+          { id: "d5_10", name: "Post-Workout Cardio", sets: "30 Mins Mild", cue: "Incline walk/cardio + doorway chest and lat stretches." }
+        ]
+      }
+    ]
+  },
+  {
+    day: 6,
+    short: "Arms (Bi/Tri)",
+    title: "Biceps & Triceps Workout",
+    focus: "Dedicated arm specialization featuring 3-second negatives, peak curls, supersets, and a 100-rep finisher.",
+    phases: [
+      {
+        type: "warmup", label: "Phase 1 — Warm-Up",
+        exercises: [
+          { id: "d6_1", name: "High Knees", sets: "4 Sets × 50 Reps", cue: "30s break between sets after stretching to elevate heart rate." }
+        ]
+      },
+      {
+        type: "main", label: "Phase 2 — Main Program (Arms)",
+        exercises: [
+          { id: "d6_2", name: "Alternate Bicep Curl", sets: "3 Sets × 12 Reps", cue: "Chest out, shoulders back; squeeze at top and count 3 seconds down." },
+          { id: "d6_3", name: "Barbell Curl", sets: "5 Sets × 8–10 Reps", cue: "Shoulder blades locked; curl up, squeeze, strict 3-second negative lowering." },
+          { id: "d6_4", name: "One-Arm Concentration Curl", sets: "3 Sets × 20 Reps", cue: "Brace elbow against thigh; squeeze for peak height and lower slowly." },
+          { id: "d6_5", name: "High Pulley Concentration Curl", sets: "3 Sets × 20 Reps", cue: "Close grip, keep elbows high and curl bar above forehead; slow stretch for growth." },
+          { id: "d6_6", name: "Tricep Pushdown (Rope)", sets: "5 Sets × 15 Reps", cue: "Open rope wide at bottom; slight elbow play is fine as long as shoulders don't take over." },
+          { id: "d6_7", name: "Skull Crushers / Press Superset", sets: "5 Sets × 10 / 10 Reps", cue: "10 strict lying skull crushers straight into 10 close-grip presses below chest line." },
+          { id: "d6_8", name: "Diamond Push-Ups (Finisher)", sets: "100 Reps Total", cue: "Drop-set: hips slightly high; drop to knees when fatigued and don't stop until all 100 are done." }
+        ]
+      },
+      {
+        type: "cooldown", label: "Phase 3 — Finisher & Cooldown",
+        exercises: [
+          { id: "d6_9", name: "High Knees (Finisher)", sets: "4 Sets × 50 Reps", cue: "Post-lifting metabolic finisher." },
+          { id: "d6_10", name: "Post-Workout Cardio", sets: "35 Mins Mild", cue: "35 minutes steady-state mild cardio to maximize fat burn." }
+        ]
+      }
+    ]
+  },
+  {
+    day: 7,
+    short: "Killer Shld/Abs",
+    title: "Killer Shoulders & Abs Workout",
+    focus: "Tempo-based shoulder isolation, heavy pyramid+drop presses, 100-rep upright row finisher, and high-rep abs.",
+    phases: [
+      {
+        type: "warmup", label: "Phase 1 — Warm-Up",
+        exercises: [
+          { id: "d7_1", name: "High Knees", sets: "4 Sets × 50 Reps", cue: "3–4 mins stretching first; keep hands steady, 30s rest between sets." }
+        ]
+      },
+      {
+        type: "main", label: "Phase 2 — Main Program (Shoulders & Abs)",
+        exercises: [
+          { id: "d7_2", name: "Side Raises", sets: "5 Sets × 15 Reps", cue: "3-Sec Tempo — 3 seconds up, 3 seconds down; strict form, no momentum." },
+          { id: "d7_3", name: "Bent-Over Fly", sets: "5 Sets × 15 Reps", cue: "2-Sec Tempo — 2s up / 2s down to protect rotator cuffs; emphasize negative stretch." },
+          { id: "d7_4", name: "Low Pulley Front Raises", sets: "3 Sets × 20 Reps", cue: "3-Sec Negative — rope attachment, slight forward lean, core braced tight, slow 3s lower." },
+          { id: "d7_5", name: "Seated Shoulder Press", sets: "6 Sets (20/15/10/8/6/20)", cue: "Increase weight 20→6, then drop weight for final 20; lower to 90° or comfortable flexibility." },
+          { id: "d7_6", name: "Alternate Front Raises", sets: "3 Sets × 20 / Arm", cue: "Count 1-1, 2-2 up to 20-20 with continuous rhythm and no pause." },
+          { id: "d7_7", name: "Wide-Grip Upright Row", sets: "100 Reps Total", cue: "1-set light pre-weighted bar finisher; hands outside shoulder width, slight lean back." },
+          { id: "d7_8", name: "Hanging Leg Raises", sets: "5 Sets × 20 Reps", cue: "Legs straight if core allows, or bend knees slightly; strict controlled reps." }
+        ]
+      },
+      {
+        type: "cooldown", label: "Phase 3 — Cooldown",
+        exercises: [
+          { id: "d7_9", name: "Incline Treadmill Cardio", sets: "35 Mins", cue: "Mild walk at 3.0–3.5 speed with 5–6% incline." }
+        ]
+      }
+    ]
+  },
+  {
+    day: 8,
+    short: "Home HIIT",
+    title: "Full Body Fat Loss (At Home)",
+    focus: "Minimal-equipment HIIT conditioning alternating cardio and strength to burn 700–800 kcal.",
+    phases: [
+      {
+        type: "warmup", label: "Phase 1 — Warm-Up",
+        exercises: [
+          { id: "d8_1", name: "High Knees", sets: "4 Sets × 50 Reps", cue: "30s rest; inhale through nose, exhale through mouth to maximize fat oxidation." }
+        ]
+      },
+      {
+        type: "main", label: "Phase 2 — Main Program (Home Full Body)",
+        exercises: [
+          { id: "d8_2", name: "Push-Ups", sets: "10 Sets × 10 Reps", cue: "100 total reps; 30s break between sets for maximum upper-body pump." },
+          { id: "d8_3", name: "Wall Sits", sets: "3 Sets × 1 Min", cue: "Back flat to wall, core tight, tension on quads & glutes; 1-min rest between sets." },
+          { id: "d8_4", name: "Dumbbell Squat Presses", sets: "6 Sets × 20 Reps", cue: "Shoulder-width stance; squat deep and press dumbbells overhead at a slight acute angle." },
+          { id: "d8_5", name: "Jumping Jacks", sets: "3 Sets × 25 Reps", cue: "Cardio spike between strength blocks; controlled nasal inhale / mouth exhale." },
+          { id: "d8_6", name: "Beginner Burpees", sets: "100 Reps Total", cue: "Lay flat on floor and stand straight up (no jump); split into 2–4 sets with minimal rest." },
+          { id: "d8_7", name: "Curl-Ups", sets: "100 Reps Total", cue: "Anchor feet or have a partner hold them; chest up, squeeze abs hard for all 100 reps." }
+        ]
+      },
+      {
+        type: "cooldown", label: "Phase 3 — Cooldown",
+        exercises: [
+          { id: "d8_8", name: "Mild Post-Workout Cardio", sets: "30–35 Mins", cue: "Steady mild cardio (walk/bike/jog); complete Days 1–7 before attempting Day 8." }
+        ]
+      }
+    ]
+  }
+];
+
+const STORAGE_KEY = "aesthetic_mode_on_v1";
+
+function defaultState() {
+  return {
+    version: 1,
+    cycle: 1,
+    cycleDay: 1,
+    selectedDay: 1,
+    checks: {},
+    inputs: {},      // exId -> { weight, reps, note }
+    lastWeights: {}, // exId -> { weight, reps, date }
+    metrics: [],     // [{ id, date, weight, bf, waist, chest, arms }]
+    logs: []         // [{ id, date, cycle, day, title, completedCount, totalCount, exercises: [...] }]
+  };
+}
+
+function loadState() {
+  try {
+    if (window.__IOS_INITIAL_STATE__) {
+      const parsed = JSON.parse(window.__IOS_INITIAL_STATE__);
+      localStorage.setItem(STORAGE_KEY, window.__IOS_INITIAL_STATE__);
+      return Object.assign(defaultState(), parsed);
+    }
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return Object.assign(defaultState(), JSON.parse(raw));
+  } catch (e) {}
+  return defaultState();
+}
+
+let state = loadState();
+
+function persistState() {
+  const json = JSON.stringify(state);
+  try { localStorage.setItem(STORAGE_KEY, json); } catch (e) {}
+  if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.nativeStorage) {
+    window.webkit.messageHandlers.nativeStorage.postMessage(json);
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.style.display = "block";
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 2200);
+}
+
+function switchTab(tab, btn) {
+  document.querySelectorAll(".tab-view").forEach(v => v.classList.remove("active"));
+  document.getElementById("tab-" + tab).classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  if (tab === "metrics") renderMetrics();
+  if (tab === "logs") renderLogs();
+}
+
+function stepCycle(delta) {
+  let d = state.cycleDay + delta;
+  if (d > 12) { state.cycle += 1; d = 1; }
+  if (d < 1) {
+    if (state.cycle > 1) { state.cycle -= 1; d = 12; }
+    else { d = 1; }
+  }
+  state.cycleDay = d;
+  if (d >= 1 && d <= 8) state.selectedDay = d;
+  persistState();
+  renderWorkout();
+}
+
+function renderCycleHeader() {
+  const label = state.cycleDay <= 10
+    ? `Cycle ${state.cycle} • Program Day ${state.cycleDay} of 10`
+    : `Cycle ${state.cycle} • Rest Day ${state.cycleDay - 10} of 2`;
+  document.getElementById("cycleTitle").textContent = label;
+}
+
+function renderDaySelector() {
+  const wrap = document.getElementById("daySelector");
+  wrap.innerHTML = PROGRAM.map(d => {
+    const allEx = d.phases.flatMap(p => p.exercises);
+    const doneCount = allEx.filter(e => state.checks[e.id]).length;
+    const isDone = doneCount === allEx.length && allEx.length > 0;
+    return `
+      <button class="day-pill ${state.selectedDay === d.day ? 'active' : ''} ${isDone ? 'done' : ''}" onclick="selectDay(${d.day})">
+        <div class="d-num">Day 0${d.day} ${isDone ? '✓' : ''}</div>
+        <div class="d-name">${d.short}</div>
+      </button>
+    `;
+  }).join("");
+}
+
+function selectDay(dayNum) {
+  state.selectedDay = dayNum;
+  persistState();
+  renderWorkout();
+}
+
+function renderWorkout() {
+  renderCycleHeader();
+  renderDaySelector();
+  const dayObj = PROGRAM.find(d => d.day === state.selectedDay) || PROGRAM[0];
+  const allEx = dayObj.phases.flatMap(p => p.exercises);
+  const doneCount = allEx.filter(e => state.checks[e.id]).length;
+  const pct = Math.round((doneCount / allEx.length) * 100);
+
+  let html = `
+    <div class="day-hero">
+      <div class="day-hero-top">
+        <div>
+          <span class="day-badge">DAY 0${dayObj.day}</span>
+          <h2>${dayObj.title}</h2>
+          <p>${dayObj.focus}</p>
+        </div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span>Session Progress</span>
+          <strong>${doneCount} / ${allEx.length} (${pct}%)</strong>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+      </div>
+    </div>
+  `;
+
+  dayObj.phases.forEach(phase => {
+    html += `<div class="phase-header phase-${phase.type}"><span>${phase.label}</span><span>${phase.exercises.length} item${phase.exercises.length>1?'s':''}</span></div>`;
+    phase.exercises.forEach(ex => {
+      const checked = !!state.checks[ex.id];
+      const inp = state.inputs[ex.id] || { weight: "", reps: "", note: "" };
+      const last = state.lastWeights[ex.id];
+      const lastBadge = last && (last.weight || last.reps)
+        ? `<div class="ex-last-badge">Last: ${last.weight ? last.weight + ' kg' : ''}${last.weight && last.reps ? ' × ' : ''}${last.reps || ''} (${last.date})</div>`
+        : "";
+
+      html += `
+        <div class="ex-card ${checked ? 'checked' : ''}">
+          <div class="ex-top">
+            <button class="ex-check" onclick="toggleCheck('${ex.id}')" aria-label="Check exercise">${checked ? '✓' : ''}</button>
+            <div class="ex-body">
+              <div class="ex-title-row">
+                <span class="ex-name">${ex.name}</span>
+                <span class="ex-prescription">${ex.sets}</span>
+              </div>
+              <div class="ex-cue">${ex.cue}</div>
+              ${lastBadge}
+            </div>
+          </div>
+          <div class="ex-inputs">
+            <input type="text" inputmode="decimal" placeholder="Weight (kg)" value="${escapeAttr(inp.weight)}" oninput="updateExInput('${ex.id}','weight',this.value)" />
+            <input type="text" placeholder="Reps done" value="${escapeAttr(inp.reps)}" oninput="updateExInput('${ex.id}','reps',this.value)" />
+            <input type="text" placeholder="Notes / tempo..." value="${escapeAttr(inp.note)}" oninput="updateExInput('${ex.id}','note',this.value)" />
+          </div>
+        </div>
+      `;
+    });
+  });
+
+  html += `
+    <div class="complete-bar">
+      <button class="btn-full btn-primary" onclick="completeSession(${dayObj.day})">✓ Complete &amp; Log Day ${dayObj.day}</button>
+      <button class="btn-full btn-secondary" onclick="clearDayChecks(${dayObj.day})">Reset Day Checks</button>
+    </div>
+  `;
+
+  document.getElementById("workoutContainer").innerHTML = html;
+}
+
+function escapeAttr(str) {
+  return String(str || "").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+}
+
+function toggleCheck(exId) {
+  state.checks[exId] = !state.checks[exId];
+  persistState();
+  renderWorkout();
+}
+
+function updateExInput(exId, field, value) {
+  if (!state.inputs[exId]) state.inputs[exId] = { weight: "", reps: "", note: "" };
+  state.inputs[exId][field] = value;
+  persistState();
+}
+
+function clearDayChecks(dayNum) {
+  const dayObj = PROGRAM.find(d => d.day === dayNum);
+  if (!dayObj) return;
+  dayObj.phases.flatMap(p => p.exercises).forEach(ex => { delete state.checks[ex.id]; });
+  persistState();
+  renderWorkout();
+  showToast("Day checks cleared");
+}
+
+function clearTodayChecks() {
+  clearDayChecks(state.selectedDay);
+}
+
+function completeSession(dayNum) {
+  const dayObj = PROGRAM.find(d => d.day === dayNum);
+  if (!dayObj) return;
+  const today = new Date().toISOString().slice(0, 10);
+  const allEx = dayObj.phases.flatMap(p => p.exercises);
+  const loggedExercises = [];
+
+  allEx.forEach(ex => {
+    const inp = state.inputs[ex.id] || {};
+    if (inp.weight || inp.reps) {
+      state.lastWeights[ex.id] = { weight: inp.weight || "", reps: inp.reps || "", date: today };
+    }
+    loggedExercises.push({
+      id: ex.id,
+      name: ex.name,
+      done: !!state.checks[ex.id],
+      weight: inp.weight || "",
+      reps: inp.reps || "",
+      note: inp.note || ""
+    });
+  });
+
+  state.logs.unshift({
+    id: Date.now(),
+    date: today,
+    cycle: state.cycle,
+    day: dayNum,
+    title: dayObj.title,
+    completedCount: loggedExercises.filter(e => e.done).length,
+    totalCount: allEx.length,
+    exercises: loggedExercises
+  });
+
+  // Clear checks for next cycle while preserving lastWeights
+  allEx.forEach(ex => { delete state.checks[ex.id]; });
+  persistState();
+  renderWorkout();
+  showToast(`Day ${dayNum} logged to history!`);
+}
+
+/* METRICS */
+function saveMetric() {
+  const date = document.getElementById("m-date").value || new Date().toISOString().slice(0, 10);
+  const weight = parseFloat(document.getElementById("m-weight").value);
+  const bf = parseFloat(document.getElementById("m-bf").value);
+  const waist = parseFloat(document.getElementById("m-waist").value);
+  const chest = parseFloat(document.getElementById("m-chest").value);
+  const arms = parseFloat(document.getElementById("m-arms").value);
+
+  if (isNaN(weight) && isNaN(bf) && isNaN(waist) && isNaN(chest) && isNaN(arms)) {
+    showToast("Enter at least one metric");
+    return;
+  }
+
+  state.metrics.unshift({
+    id: Date.now(),
+    date,
+    weight: isNaN(weight) ? null : weight,
+    bf: isNaN(bf) ? null : bf,
+    waist: isNaN(waist) ? null : waist,
+    chest: isNaN(chest) ? null : chest,
+    arms: isNaN(arms) ? null : arms
+  });
+  state.metrics.sort((a, b) => b.date.localeCompare(a.date));
+  persistState();
+
+  ["m-weight","m-bf","m-waist","m-chest","m-arms"].forEach(id => document.getElementById(id).value = "");
+  renderMetrics();
+  showToast("Body metrics saved!");
+}
+
+function deleteMetric(id) {
+  state.metrics = state.metrics.filter(m => m.id !== id);
+  persistState();
+  renderMetrics();
+}
+
+function renderMetrics() {
+  const dateInput = document.getElementById("m-date");
+  if (!dateInput.value) dateInput.value = new Date().toISOString().slice(0, 10);
+
+  const weights = state.metrics.filter(m => m.weight !== null);
+  const latestW = weights.length ? weights[0].weight + " kg" : "—";
+  const deltaW = weights.length >= 2 ? (weights[0].weight - weights[weights.length - 1].weight).toFixed(1) + " kg" : "—";
+  const latestBF = state.metrics.find(m => m.bf !== null)?.bf;
+
+  document.getElementById("metricStats").innerHTML = `
+    <div class="stat-box"><div class="stat-val">${latestW}</div><div class="stat-lbl">Current Weight</div></div>
+    <div class="stat-box"><div class="stat-val">${deltaW}</div><div class="stat-lbl">Total Change</div></div>
+    <div class="stat-box"><div class="stat-val">${latestBF != null ? latestBF + '%' : '—'}</div><div class="stat-lbl">Body Fat</div></div>
+  `;
+
+  // Simple inline SVG weight chart
+  const chartBox = document.getElementById("weightChart");
+  const pts = [...weights].reverse().slice(-12);
+  if (pts.length < 2) {
+    chartBox.innerHTML = `<div style="text-align:center;color:var(--muted);font-size:12.5px;padding:18px 0;">Log at least 2 bodyweight entries to view your trend chart.</div>`;
+  } else {
+    const W = 320, H = 120, pad = 20;
+    const vals = pts.map(p => p.weight);
+    const minV = Math.min(...vals) - 0.5;
+    const maxV = Math.max(...vals) + 0.5;
+    const coords = pts.map((p, i) => {
+      const x = pad + (i / (pts.length - 1)) * (W - pad * 2);
+      const y = H - pad - ((p.weight - minV) / (maxV - minV || 1)) * (H - pad * 2);
+      return { x, y, p };
+    });
+    const poly = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
+    const dots = coords.map(c => `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4" fill="#e11d48" /><text x="${c.x.toFixed(1)}" y="${(c.y-8).toFixed(1)}" fill="#cbd5e1" font-size="9" text-anchor="middle">${c.p.weight}</text>`).join("");
+    chartBox.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;"><polyline fill="none" stroke="#e11d48" stroke-width="2.5" points="${poly}" />${dots}</svg>`;
+  }
+
+  const list = document.getElementById("metricsList");
+  if (!state.metrics.length) {
+    list.innerHTML = `<div style="color:var(--muted);font-size:13px;">No measurements recorded yet.</div>`;
+  } else {
+    list.innerHTML = state.metrics.map(m => {
+      const parts = [];
+      if (m.weight != null) parts.push(`Weight: ${m.weight} kg`);
+      if (m.bf != null) parts.push(`BF: ${m.bf}%`);
+      if (m.waist != null) parts.push(`Waist: ${m.waist} cm`);
+      if (m.chest != null) parts.push(`Chest: ${m.chest} cm`);
+      if (m.arms != null) parts.push(`Arms: ${m.arms} cm`);
+      return `
+        <div class="list-item">
+          <div><strong>${m.date}</strong><span>${parts.join(" • ")}</span></div>
+          <button class="del-btn" onclick="deleteMetric(${m.id})">Delete</button>
+        </div>
+      `;
+    }).join("");
+  }
+}
+
+/* LOGS */
+function deleteLog(id) {
+  state.logs = state.logs.filter(l => l.id !== id);
+  persistState();
+  renderLogs();
+}
+
+function renderLogs() {
+  const totalSessions = state.logs.length;
+  const uniqueDays = new Set(state.logs.map(l => l.day)).size;
+  document.getElementById("logStats").innerHTML = `
+    <div class="stat-box"><div class="stat-val">${totalSessions}</div><div class="stat-lbl">Sessions Logged</div></div>
+    <div class="stat-box"><div class="stat-val">Cycle ${state.cycle}</div><div class="stat-lbl">Current Cycle</div></div>
+    <div class="stat-box"><div class="stat-val">${uniqueDays}/8</div><div class="stat-lbl">Days Hit</div></div>
+  `;
+
+  const list = document.getElementById("logsList");
+  if (!state.logs.length) {
+    list.innerHTML = `<div style="color:var(--muted);font-size:13px;">No completed sessions logged yet. Finish a workout on the Workout tab and tap "Complete & Log".</div>`;
+  } else {
+    list.innerHTML = state.logs.map(l => {
+      const lifted = (l.exercises || [])
+        .filter(e => e.weight || e.reps)
+        .map(e => `${e.name}: ${e.weight ? e.weight + 'kg' : ''}${e.weight && e.reps ? ' × ' : ''}${e.reps}`)
+        .join(" | ");
+      return `
+        <div class="list-item">
+          <div>
+            <strong>${l.date} — Day 0${l.day}: ${l.title}</strong>
+            <span>Cycle ${l.cycle} • ${l.completedCount}/${l.totalCount} exercises checked</span>
+            ${lifted ? `<div style="font-size:11.5px;color:#67e8f9;margin-top:4px;">${lifted}</div>` : ""}
+          </div>
+          <button class="del-btn" onclick="deleteLog(${l.id})">Delete</button>
+        </div>
+      `;
+    }).join("");
+  }
+}
+
+/* BACKUP & RESTORE */
+function nativeOrBrowserDownload(filename, content, mimeType) {
+  if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.nativeExport) {
+    window.webkit.messageHandlers.nativeExport.postMessage({ filename, content, mimeType });
+    showToast("Opening iOS Share Sheet...");
+    return;
+  }
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast(`Downloaded ${filename}`);
+}
+
+function exportBackupJSON() {
+  const stamp = new Date().toISOString().slice(0, 10);
+  const payload = JSON.stringify(state, null, 2);
+  nativeOrBrowserDownload(`aesthetic-mode-backup-${stamp}.json`, payload, "application/json");
+}
+
+function copyBackupJSON() {
+  const payload = JSON.stringify(state);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(payload).then(() => showToast("Backup JSON copied!"));
+  } else {
+    const box = document.getElementById("restorePasteBox");
+    box.value = payload;
+    box.select();
+    document.execCommand("copy");
+    showToast("Backup JSON copied!");
+  }
+}
+
+function exportLogsCSV() {
+  const rows = [["Date","Cycle","Day","Workout","Exercise","Completed","Weight_kg","Reps","Notes"]];
+  state.logs.forEach(l => {
+    (l.exercises || []).forEach(e => {
+      rows.push([
+        l.date, l.cycle, l.day, l.title, e.name, e.done ? "Yes" : "No", e.weight, e.reps, e.note
+      ].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`));
+    });
+  });
+  const csv = rows.map(r => r.join(",")).join("\n");
+  const stamp = new Date().toISOString().slice(0, 10);
+  nativeOrBrowserDownload(`aesthetic-mode-logs-${stamp}.csv`, csv, "text/csv");
+}
+
+function triggerNativePrint() {
+  if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.nativePrint) {
+    window.webkit.messageHandlers.nativePrint.postMessage("print");
+  } else {
+    window.print();
+  }
+}
+
+function applyRestoredJSON(raw) {
+  try {
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || !("cycle" in parsed)) {
+      throw new Error("Invalid format");
+    }
+    if (!confirm("Replace your current logs and metrics with this backup?")) return;
+    state = Object.assign(defaultState(), parsed);
+    persistState();
+    renderWorkout();
+    renderMetrics();
+    renderLogs();
+    showToast("Backup restored successfully!");
+  } catch (e) {
+    alert("Invalid backup JSON file or code. Please check and try again.");
+  }
+}
+
+function handleRestoreFile(evt) {
+  const file = evt.target.files && evt.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => applyRestoredJSON(reader.result);
+  reader.readAsText(file);
+  evt.target.value = "";
+}
+
+function restoreFromPaste() {
+  const raw = document.getElementById("restorePasteBox").value.trim();
+  if (!raw) { showToast("Paste backup JSON first"); return; }
+  applyRestoredJSON(raw);
+}
+
+function wipeAllData() {
+  if (!confirm("Erase ALL workout history, weights, and body metrics? Export a backup first!")) return;
+  state = defaultState();
+  persistState();
+  renderWorkout();
+  renderMetrics();
+  renderLogs();
+  showToast("All data reset");
+}
+
+/* REST TIMER */
+let timerSeconds = 30;
+let timerInterval = null;
+
+function openTimerModal() { document.getElementById("timerModal").classList.add("open"); updateTimerUI(); }
+function closeTimerModal() { document.getElementById("timerModal").classList.remove("open"); }
+
+function formatSec(s) {
+  const m = String(Math.floor(s / 60)).padStart(2, "0");
+  const r = String(s % 60).padStart(2, "0");
+  return `${m}:${r}`;
+}
+
+function updateTimerUI() {
+  document.getElementById("timerDisplay").textContent = formatSec(timerSeconds);
+  const btn = document.getElementById("timerTriggerBtn");
+  const lbl = document.getElementById("timerHeaderLabel");
+  if (timerInterval) {
+    btn.classList.add("active-timer");
+    lbl.textContent = formatSec(timerSeconds);
+  } else {
+    btn.classList.remove("active-timer");
+    lbl.textContent = "Rest";
+  }
+}
+
+function playBeep() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    [0, 0.22].forEach(offset => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = 880;
+      gain.gain.setValueAtTime(0.25, ctx.currentTime + offset);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.18);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + offset);
+      osc.stop(ctx.currentTime + offset + 0.19);
+    });
+  } catch (e) {}
+}
+
+function startTimer(sec) {
+  clearInterval(timerInterval);
+  timerSeconds = sec;
+  timerInterval = setInterval(() => {
+    timerSeconds -= 1;
+    if (timerSeconds <= 0) {
+      timerSeconds = 0;
+      clearInterval(timerInterval);
+      timerInterval = null;
+      playBeep();
+      showToast("Rest complete — next set!");
+    }
+    updateTimerUI();
+  }, 1000);
+  updateTimerUI();
+}
+
+function addTimer(sec) {
+  timerSeconds += sec;
+  if (!timerInterval) startTimer(timerSeconds);
+  else updateTimerUI();
+}
+
+function stopTimer() {
+  clearInterval(timerInterval);
+  timerInterval = null;
+  timerSeconds = 30;
+  updateTimerUI();
+}
+
+// Initialize
+renderWorkout();
+</script>
+</body>
+</html>
