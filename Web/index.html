@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Aesthetic Mode" />
-  <title>Aesthetic Mode ON — Workout, Charts & Metrics</title>
+  <title>Aesthetic Mode ON — Workout, 3D Library & Metrics</title>
   <style>
     :root {
       --bg: #0b0d12;
@@ -44,7 +44,6 @@
       overflow-x: hidden;
     }
 
-    /* Header */
     .topbar {
       position: sticky;
       top: 0;
@@ -96,9 +95,8 @@
       color: #fda4af;
     }
 
-    /* Main Container */
     main {
-      max-width: 860px;
+      max-width: 880px;
       margin: 0 auto;
       padding: 12px 12px calc(94px + var(--safe-bottom));
     }
@@ -129,13 +127,15 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 5px 10px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
     }
     .mini-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
     .mini-btn.cyan { background: var(--cyan-soft); border-color: rgba(6,182,212,0.4); color: #67e8f9; }
     .mini-btn.gold { background: var(--gold-soft); border-color: rgba(245,158,11,0.4); color: #fcd34d; }
+    .mini-btn.green { background: var(--green-soft); border-color: rgba(16,185,129,0.45); color: #6ee7b7; }
+    .mini-btn.purple { background: var(--purple-soft); border-color: rgba(168,85,247,0.45); color: #d8b4fe; }
 
     /* Day Selector Pills */
     .day-scroll {
@@ -196,11 +196,11 @@
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 9px;
-      padding: 7px 8px;
+      padding: 7px 6px;
       text-align: center;
     }
-    .session-kpi .v { font-size: 14px; font-weight: 800; color: #fff; }
-    .session-kpi .l { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .session-kpi .v { font-size: 13.5px; font-weight: 800; color: #fff; }
+    .session-kpi .l { font-size: 9.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
 
     .progress-wrap { margin-top: 10px; }
     .progress-meta {
@@ -209,7 +209,7 @@
     .progress-bar { height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
     .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--gold)); border-radius: 999px; transition: width 0.25s ease; }
 
-    /* 3D Exercise Chart Card */
+    /* 3D Overview Chart Card */
     .chart-demo-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -218,7 +218,7 @@
       margin-bottom: 14px;
     }
     .chart-demo-head {
-      padding: 10px 13px;
+      padding: 9px 13px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -226,7 +226,7 @@
       background: var(--surface-2);
       border-bottom: 1px solid var(--border);
     }
-    .chart-demo-head strong { font-size: 12.5px; letter-spacing: 0.3px; }
+    .chart-demo-head strong { font-size: 12.5px; }
     .chart-demo-body { padding: 8px; background: #0f131c; text-align: center; }
     .chart-demo-body.hidden { display: none; }
     .chart-demo-img {
@@ -237,7 +237,7 @@
       cursor: zoom-in;
       border: 1px solid rgba(255,255,255,0.08);
     }
-    .chart-hint { font-size: 11px; color: var(--muted); margin-top: 6px; }
+    .chart-hint { font-size: 11px; color: var(--muted); margin-top: 5px; }
 
     /* Phase Headers */
     .phase-header {
@@ -255,8 +255,9 @@
     .phase-warmup { background: var(--gold-soft); color: #fcd34d; border-left: 4px solid var(--gold); }
     .phase-main { background: var(--accent-soft); color: #fda4af; border-left: 4px solid var(--accent); }
     .phase-cooldown { background: var(--cyan-soft); color: #67e8f9; border-left: 4px solid var(--cyan); }
+    .phase-bonus { background: var(--purple-soft); color: #d8b4fe; border-left: 4px solid var(--purple); }
 
-    /* Exercise Card + Multi-Set Logger */
+    /* Exercise Card */
     .ex-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -300,7 +301,7 @@
     .ex-name { font-size: 15px; font-weight: 700; cursor: pointer; }
     .ex-card.checked .ex-name { color: #a7f3d0; }
     .ex-prescription {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 800;
       color: #fcd34d;
       background: var(--surface-2);
@@ -315,6 +316,7 @@
       flex-wrap: wrap;
       gap: 5px;
       margin-top: 7px;
+      align-items: center;
     }
     .badge {
       font-size: 10.5px;
@@ -329,6 +331,43 @@
     .badge.green { background: var(--green-soft); color: #6ee7b7; border-color: rgba(16,185,129,0.35); }
     .badge.gold { background: var(--gold-soft); color: #fcd34d; border-color: rgba(245,158,11,0.45); }
     .badge.purple { background: var(--purple-soft); color: #d8b4fe; border-color: rgba(168,85,247,0.35); }
+    .badge.accent { background: var(--accent-soft); color: #fda4af; border-color: rgba(225,29,72,0.4); }
+
+    /* Inline MoveKit 3D Video Drawer inside Workout Exercise Card */
+    .inline-demo-box {
+      margin-top: 10px;
+      background: #0c0f16;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      overflow: hidden;
+    }
+    .inline-demo-head {
+      padding: 7px 10px;
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+    }
+    .inline-demo-video {
+      width: 100%;
+      max-height: 250px;
+      background: #000;
+      display: block;
+      object-fit: contain;
+    }
+    .inline-demo-meta {
+      padding: 8px 10px;
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      justify-content: space-between;
+    }
 
     /* Multi-Set Table */
     .sets-panel {
@@ -340,7 +379,7 @@
 
     .set-grid-head, .set-row {
       display: grid;
-      grid-template-columns: 28px 66px 1fr 1fr 56px 32px 24px;
+      grid-template-columns: 28px 64px 1fr 1fr 54px 32px 22px;
       gap: 5px;
       align-items: center;
     }
@@ -382,7 +421,7 @@
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 7px;
-      padding: 6px 6px;
+      padding: 6px 5px;
       font-size: 13px;
       text-align: center;
       font-family: inherit;
@@ -446,8 +485,8 @@
     }
     .btn-full {
       flex: 1;
-      min-width: 150px;
-      padding: 12px 15px;
+      min-width: 145px;
+      padding: 12px 14px;
       border-radius: 12px;
       border: none;
       font-size: 13.5px;
@@ -457,6 +496,176 @@
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
     .btn-green { background: var(--green); color: #052e16; }
+
+    /* Library Tab */
+    .search-box {
+      display: flex;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .search-input {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 10px 13px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .search-input:focus { outline: none; border-color: var(--accent); }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    @media (min-width: 600px) {
+      .filter-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .filter-grid select {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 8px 9px;
+      font-size: 12.5px;
+      font-family: inherit;
+    }
+
+    .lib-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .lib-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+    @media (min-width: 660px) {
+      .lib-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .lib-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s ease;
+    }
+    .lib-card:active { border-color: var(--accent); }
+    .lib-thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #0d1018;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lib-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .lib-thumb-fallback {
+      font-size: 11px;
+      color: var(--muted);
+      padding: 8px;
+      text-align: center;
+    }
+    .lib-offline-pill {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: rgba(16, 185, 129, 0.92);
+      color: #052e16;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 999px;
+    }
+    .lib-diff-pill {
+      position: absolute;
+      bottom: 6px;
+      left: 6px;
+      background: rgba(11, 13, 18, 0.82);
+      color: #e2e8f0;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      text-transform: capitalize;
+    }
+    .lib-card-body {
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+    .lib-card-title { font-size: 13px; font-weight: 700; color: var(--text); line-height: 1.25; }
+    .lib-card-meta { font-size: 11px; color: var(--muted); }
+
+    .rebind-banner {
+      background: var(--purple-soft);
+      border: 1px solid var(--purple);
+      color: #e9d5ff;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+
+    /* Offline Download Panel */
+    .dl-pack-card {
+      background: linear-gradient(135deg, #161d2b 0%, #121620 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 13px;
+      margin-bottom: 12px;
+    }
+    .dl-pack-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .dl-pack-btns {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+    @media (min-width: 600px) {
+      .dl-pack-btns { grid-template-columns: repeat(4, 1fr); }
+    }
+    .dl-progress-box {
+      margin-top: 10px;
+      padding: 9px 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: none;
+    }
+    .dl-progress-box.active { display: block; }
 
     /* Panels, Forms & Metrics */
     .panel {
@@ -485,9 +694,9 @@
       padding: 10px;
       text-align: center;
     }
-    .stat-val { font-size: 18px; font-weight: 800; }
-    .stat-lbl { font-size: 10.5px; color: var(--muted); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.4px; }
-    .stat-sub { font-size: 11px; color: #67e8f9; margin-top: 2px; }
+    .stat-val { font-size: 17.5px; font-weight: 800; }
+    .stat-lbl { font-size: 10px; color: var(--muted); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.4px; }
+    .stat-sub { font-size: 10.5px; color: #67e8f9; margin-top: 2px; }
 
     .metric-pills {
       display: flex;
@@ -586,7 +795,7 @@
     .pr-card-title { font-size: 13px; font-weight: 700; display: flex; justify-content: space-between; }
     .pr-card-stats { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
 
-    /* Bottom Navigation */
+    /* 5-Tab Bottom Navigation */
     .bottom-nav {
       position: fixed;
       left: 0; right: 0; bottom: 0;
@@ -595,10 +804,10 @@
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-top: 1px solid var(--border);
-      padding: 7px 8px calc(7px + var(--safe-bottom));
+      padding: 7px 6px calc(7px + var(--safe-bottom));
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 3px;
     }
     .nav-btn {
       background: transparent;
@@ -608,34 +817,36 @@
       flex-direction: column;
       align-items: center;
       gap: 2px;
-      padding: 5px 4px;
+      padding: 5px 2px;
       border-radius: 10px;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
       cursor: pointer;
     }
-    .nav-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; }
+    .nav-btn svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 2; }
     .nav-btn.active { color: var(--accent); background: var(--accent-soft); }
 
-    /* Modals (Timer, Lightbox, Custom Confirm) */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 80;
-      background: rgba(0, 0, 0, 0.78);
+      z-index: 85;
+      background: rgba(0, 0, 0, 0.8);
       display: none;
       align-items: flex-end;
       justify-content: center;
     }
     .modal-backdrop.open { display: flex; }
-    .modal-backdrop.center { align-items: center; padding: 16px; }
+    .modal-backdrop.center { align-items: center; padding: 14px; }
     .modal-sheet {
       width: 100%;
-      max-width: 520px;
+      max-width: 560px;
+      max-height: 92vh;
+      overflow-y: auto;
       background: var(--surface);
       border-top: 1px solid var(--border);
       border-radius: 20px 20px 0 0;
-      padding: 18px 18px calc(22px + var(--safe-bottom));
+      padding: 16px 16px calc(20px + var(--safe-bottom));
     }
     .modal-dialog {
       width: 100%;
@@ -660,7 +871,36 @@
       margin-bottom: 12px;
     }
 
-    /* Fullscreen Chart Lightbox */
+    .tut-video-wrap {
+      width: 100%;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin: 10px 0;
+    }
+    .tut-video {
+      width: 100%;
+      max-height: 310px;
+      display: block;
+      object-fit: contain;
+    }
+    .tut-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin: 10px 0;
+    }
+    .tut-meta-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+    }
+    .tut-meta-box .k { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .tut-meta-box .v { font-size: 12.5px; font-weight: 700; margin-top: 2px; color: var(--text); text-transform: capitalize; }
+
+    /* Fullscreen Lightbox */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -694,7 +934,6 @@
       transition: width 0.2s ease;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       top: calc(62px + var(--safe-top));
@@ -710,9 +949,19 @@
       display: none;
       box-shadow: 0 8px 24px rgba(0,0,0,0.45);
       white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    /* Dedicated Print Container (Hidden on screen) */
+    .attrib-note {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 14px;
+      padding: 8px;
+    }
+
     #printAllContainer { display: none; }
 
     @media print {
@@ -723,59 +972,24 @@
       body.printing-all main { display: none !important; }
       body.printing-all #printAllContainer { display: block !important; }
 
-      .print-day-page {
-        page-break-after: always;
-        break-after: page;
-        padding: 0;
-      }
+      .print-day-page { page-break-after: always; break-after: page; padding: 0; }
       .print-day-page:last-child { page-break-after: auto; break-after: auto; }
       .print-day-head {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        border-bottom: 2px solid #e11d48;
-        padding-bottom: 4px;
-        margin-bottom: 6px;
+        display: flex; justify-content: space-between; align-items: baseline;
+        border-bottom: 2px solid #e11d48; padding-bottom: 4px; margin-bottom: 6px;
       }
       .print-day-head h2 { margin: 0; font-size: 14px; color: #0f172a; }
       .print-day-head span { font-size: 9.5px; color: #475569; font-weight: 700; }
       .print-chart-img {
-        width: 100%;
-        max-height: 76mm;
-        object-fit: contain;
-        border: 1px solid #cbd5e1;
-        border-radius: 6px;
-        margin-bottom: 6px;
-        display: block;
+        width: 100%; max-height: 76mm; object-fit: contain;
+        border: 1px solid #cbd5e1; border-radius: 6px; margin-bottom: 6px; display: block;
       }
-      .print-table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 9px;
-      }
-      .print-table th {
-        background: #0f172a;
-        color: #fff;
-        text-align: left;
-        padding: 4px 6px;
-        font-size: 8.5px;
-      }
-      .print-table td {
-        border-bottom: 1px solid #e2e8f0;
-        padding: 3.5px 6px;
-        vertical-align: top;
-      }
-      .print-phase-row td {
-        background: #f1f5f9;
-        font-weight: 800;
-        color: #0f172a;
-        text-transform: uppercase;
-        font-size: 8px;
-        letter-spacing: 0.4px;
-        padding: 3px 6px;
-      }
+      .print-table { width: 100%; border-collapse: collapse; font-size: 9px; }
+      .print-table th { background: #0f172a; color: #fff; text-align: left; padding: 4px 6px; font-size: 8.5px; }
+      .print-table td { border-bottom: 1px solid #e2e8f0; padding: 3.5px 6px; vertical-align: top; }
+      .print-phase-row td { background: #f1f5f9; font-weight: 800; color: #0f172a; text-transform: uppercase; font-size: 8px; padding: 3px 6px; }
 
-      /* Current-day print mode */
+      body.printing-day #tab-library,
       body.printing-day #tab-metrics,
       body.printing-day #tab-logs,
       body.printing-day #tab-backup,
@@ -783,23 +997,14 @@
       body.printing-day .day-scroll,
       body.printing-day .complete-bar,
       body.printing-day .ex-actions-row,
-      body.printing-day .set-del-btn { display: none !important; }
+      body.printing-day .set-del-btn,
+      body.printing-day .inline-demo-box { display: none !important; }
       body.printing-day #tab-workout { display: block !important; }
       body.printing-day main { padding: 0 !important; max-width: 100% !important; }
-      body.printing-day .day-hero,
-      body.printing-day .ex-card,
-      body.printing-day .chart-demo-card {
-        background: #fff !important;
-        border: 1px solid #cbd5e1 !important;
-        color: #111 !important;
-        break-inside: avoid;
+      body.printing-day .day-hero, body.printing-day .ex-card, body.printing-day .chart-demo-card {
+        background: #fff !important; border: 1px solid #cbd5e1 !important; color: #111 !important; break-inside: avoid;
       }
       body.printing-day .ex-cue, body.printing-day .day-hero p { color: #334155 !important; }
-      body.printing-day .set-row input, body.printing-day .set-row select {
-        background: #fff !important;
-        color: #111 !important;
-        border: 1px solid #cbd5e1 !important;
-      }
     }
   </style>
 </head>
@@ -810,7 +1015,7 @@
 <header class="topbar">
   <div class="brand">
     <div class="brand-title"><span class="brand-dot"></span>AESTHETIC MODE ON</div>
-    <div class="brand-sub">My Bollywood Body • 10-Day Cycle Pro</div>
+    <div class="brand-sub">My Bollywood Body • MoveKit 3D Edition</div>
   </div>
   <div class="header-actions">
     <button class="pill-btn" id="timerTriggerBtn" onclick="openTimerModal()">
@@ -837,7 +1042,61 @@
     <div id="workoutContainer"></div>
   </section>
 
-  <!-- TAB 2: BODY & DAILY METRICS -->
+  <!-- TAB 2: MOVEKIT 697-EXERCISE LIBRARY & OFFLINE TUTORIALS -->
+  <section id="tab-library" class="tab-view">
+    <div id="rebindBannerWrap"></div>
+
+    <div class="dl-pack-card">
+      <div class="dl-pack-head">
+        <div>
+          <strong style="font-size:13.5px;display:block;">MoveKit 3D Tutorial Library</strong>
+          <span id="libCacheSummary" style="font-size:11.5px;color:var(--muted);">Loading catalog...</span>
+        </div>
+        <button class="mini-btn cyan" onclick="syncMoveKitCatalog()">↻ Sync</button>
+      </div>
+      <div class="dl-pack-btns">
+        <button class="mini-btn primary" onclick="downloadProgramPack()">⬇ Days 1–8 Pack</button>
+        <button class="mini-btn" onclick="downloadAllPostersPack()">⬇ All Posters</button>
+        <button class="mini-btn gold" onclick="askDownloadAllVideos()">⬇ All 697 Videos</button>
+        <button class="mini-btn" id="offlineFilterBtn" onclick="toggleOfflineOnlyFilter()">Offline Only: Off</button>
+      </div>
+      <div class="dl-progress-box" id="dlProgressBox">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;margin-bottom:5px;">
+          <span id="dlProgressText">Downloading...</span>
+          <button class="mini-btn" style="padding:3px 8px;color:#fda4af;" onclick="cancelBatchDownload()">Cancel</button>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="dlProgressFill" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <div class="search-box">
+      <input type="search" class="search-input" id="libSearchInput" placeholder="Search 697 exercises & gym aliases (e.g. RDL, Bench, Lat, Curl)..." oninput="onLibFilterChange()" />
+      <button class="mini-btn" onclick="resetLibFilters()">Clear</button>
+    </div>
+
+    <div class="filter-grid">
+      <select id="libFilterMuscle" onchange="onLibFilterChange()"><option value="">All Muscles</option></select>
+      <select id="libFilterEquip" onchange="onLibFilterChange()"><option value="">All Equipment</option></select>
+      <select id="libFilterPattern" onchange="onLibFilterChange()"><option value="">All Patterns</option></select>
+      <select id="libFilterDiff" onchange="onLibFilterChange()">
+        <option value="">All Levels</option>
+        <option value="beginner">Beginner</option>
+        <option value="intermediate">Intermediate</option>
+        <option value="advanced">Advanced</option>
+      </select>
+    </div>
+
+    <div class="lib-toolbar">
+      <span id="libResultCount">0 exercises</span>
+      <span id="libStoragePill" class="badge cyan">Cache: 0 MB</span>
+    </div>
+
+    <div class="lib-grid" id="libGrid"></div>
+    <div id="libLoadMoreWrap" style="margin-top:12px;text-align:center;"></div>
+    <div class="attrib-note">Exercise metadata by MoveKit Exercise Database (CC BY 4.0) • 3D evaluation previews cached locally on your device.</div>
+  </section>
+
+  <!-- TAB 3: BODY & DAILY METRICS -->
   <section id="tab-metrics" class="tab-view">
     <div class="stat-grid-4" id="metricStats"></div>
 
@@ -891,7 +1150,7 @@
     </div>
   </section>
 
-  <!-- TAB 3: LOGS & STRENGTH ANALYTICS -->
+  <!-- TAB 4: LOGS & STRENGTH ANALYTICS -->
   <section id="tab-logs" class="tab-view">
     <div class="stat-grid-4" id="logStats"></div>
 
@@ -927,10 +1186,10 @@
     </div>
   </section>
 
-  <!-- TAB 4: BACKUP, PDF & SETTINGS -->
+  <!-- TAB 5: BACKUP, OFFLINE MEDIA & SETTINGS -->
   <section id="tab-backup" class="tab-view">
     <div class="panel">
-      <h3>Workout Settings</h3>
+      <h3>Workout &amp; Offline Settings</h3>
       <div class="form-grid">
         <div class="field">
           <label>Auto-Start Rest Timer on Set ✓</label>
@@ -943,12 +1202,29 @@
           </select>
         </div>
         <div class="field">
-          <label>Show 3D Exercise Charts</label>
+          <label>Show 3D Day Overview Charts</label>
           <select id="settingShowCharts" onchange="updateSetting('showCharts', this.value==='1')">
             <option value="1">Expanded by default</option>
             <option value="0">Collapsed by default</option>
           </select>
         </div>
+        <div class="field">
+          <label>Auto-Save Viewed 3D Videos Offline</label>
+          <select id="settingAutoCache" onchange="updateSetting('autoCacheVideo', this.value==='1')">
+            <option value="1">On (Save every video I open)</option>
+            <option value="0">Off (Save manually)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>MoveKit Offline Media Cache</h3>
+      <p class="sub" id="backupCacheInfo">Checking offline storage...</p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="mini-btn primary" onclick="downloadProgramPack()">⬇ Cache Days 1–8 Videos</button>
+        <button class="mini-btn cyan" onclick="syncMoveKitCatalog()">↻ Sync 697 Catalog</button>
+        <button class="mini-btn" style="color:#fda4af;" onclick="askClearMediaCache()">Clear Video Cache</button>
       </div>
     </div>
 
@@ -963,7 +1239,7 @@
 
     <div class="panel">
       <h3>Data Backup &amp; CSV Export</h3>
-      <p class="sub">Auto-saved natively inside the app (`Documents/aesthetic_mode_on_state.json`, accessible in iOS Files). Export anytime for cloud backup.</p>
+      <p class="sub">Auto-saved natively inside `Documents/aesthetic_mode_on_state.json` (visible in iOS Files). Export anytime for iCloud backup.</p>
       <div style="display:flex; flex-direction:column; gap:8px;">
         <button class="btn-full btn-primary" onclick="exportBackupJSON()">⬇ Export Full Backup (.json)</button>
         <button class="btn-full btn-secondary" onclick="copyBackupJSON()">📋 Copy Backup Code to Clipboard</button>
@@ -974,14 +1250,14 @@
 
     <div class="panel">
       <h3>Restore From Backup</h3>
-      <p class="sub">Supports v1 and v2 backup files. Select a `.json` file or paste backup code below.</p>
+      <p class="sub">Compatible with v1, v2, and v3 backup files. Select a `.json` file or paste backup code below.</p>
       <div class="field" style="margin-bottom:10px;">
         <label>Select Backup File (.json)</label>
         <input type="file" id="restoreFileInput" accept=".json,application/json" onchange="handleRestoreFile(event)" />
       </div>
       <div class="field" style="margin-bottom:10px;">
         <label>Or Paste Backup JSON Code</label>
-        <textarea id="restorePasteBox" rows="4" placeholder='{"version":2,"cycle":1,...}'></textarea>
+        <textarea id="restorePasteBox" rows="4" placeholder='{"version":3,"cycle":1,...}'></textarea>
       </div>
       <button class="btn-full btn-primary" onclick="restoreFromPaste()">♻ Restore Pasted Backup</button>
     </div>
@@ -998,6 +1274,23 @@
 
 <!-- Hidden Print-All 8-Page Container -->
 <div id="printAllContainer"></div>
+
+<!-- MoveKit 3D Tutorial Detail Modal -->
+<div class="modal-backdrop" id="tutorialModal" onclick="if(event.target===this) closeTutorialModal()">
+  <div class="modal-sheet">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+      <div>
+        <strong id="tutTitle" style="font-size:17px;display:block;">Exercise</strong>
+        <span id="tutSub" style="font-size:12px;color:var(--muted);"></span>
+      </div>
+      <button class="mini-btn" onclick="closeTutorialModal()">Close</button>
+    </div>
+    <div class="tut-video-wrap" id="tutVideoWrap"></div>
+    <div id="tutActions" style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px;"></div>
+    <div class="tut-meta-grid" id="tutMetaGrid"></div>
+    <div id="tutAliases" style="font-size:11.5px;color:var(--muted);margin-top:6px;"></div>
+  </div>
+</div>
 
 <!-- Rest Timer Modal -->
 <div class="modal-backdrop" id="timerModal" onclick="if(event.target===this) closeTimerModal()">
@@ -1020,7 +1313,7 @@
   </div>
 </div>
 
-<!-- In-App Confirmation Modal (Bulletproof on iOS WKWebView) -->
+<!-- In-App Confirmation Modal -->
 <div class="modal-backdrop center" id="confirmModal" onclick="if(event.target===this) closeConfirmModal()">
   <div class="modal-dialog">
     <h3 id="confirmTitle" style="margin:0 0 6px;font-size:16px;">Confirm</h3>
@@ -1048,11 +1341,15 @@
   </div>
 </div>
 
-<!-- Bottom Navigation -->
+<!-- 5-Tab Bottom Navigation -->
 <nav class="bottom-nav">
   <button class="nav-btn active" data-tab="workout" onclick="switchTab('workout', this)">
     <svg viewBox="0 0 24 24"><path d="M6.5 6.5h11M6.5 17.5h11M4 9v6M20 9v6M8 6v12M16 6v12"/></svg>
     <span>Workout</span>
+  </button>
+  <button class="nav-btn" data-tab="library" onclick="switchTab('library', this)">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+    <span>Library</span>
   </button>
   <button class="nav-btn" data-tab="metrics" onclick="switchTab('metrics', this)">
     <svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
@@ -1069,6 +1366,8 @@
 </nav>
 
 <script>
+const MOVEKIT_CDN = "https://cdn.jsdelivr.net/gh/movekit-dev/exercise-database@main/data/exercises.json";
+
 const PROGRAM = [
   {
     day: 1, short: "Chest & Tri", title: "Chest & Triceps Workout", chart: "day1.jpg",
@@ -1077,27 +1376,27 @@ const PROGRAM = [
       {
         type: "warmup", label: "Phase 1 — Warm-Up",
         exercises: [
-          { id: "d1_1", name: "High Knees", sets: "4 Sets × 50 Reps", unit: "Reps", defaultSets: ["50","50","50","50"], cue: "30s rest between sets after stretching to elevate heart rate." }
+          { id: "d1_1", name: "High Knees", sets: "4 Sets × 50 Reps", unit: "Reps", defaultSets: ["50","50","50","50"], mkHints: ["high-knees", "high knee"], cue: "30s rest between sets after stretching to elevate heart rate." }
         ]
       },
       {
         type: "main", label: "Phase 2 — Main Program (Chest & Triceps)",
         exercises: [
-          { id: "d1_2", name: "Push-Ups", sets: "50 Reps Total", unit: "Reps", defaultSets: ["20","15","15"], cue: "Pre-exhaust the chest in as many sets as needed with strict form." },
-          { id: "d1_3", name: "Cross Cable Fly", sets: "5 Sets × 20 Reps", unit: "Reps", defaultSets: ["20","20","20","20","20"], cue: "High-rep pump; focus on full chest stretch and tight inner squeeze." },
-          { id: "d1_4", name: "Flat Bench Press", sets: "4 Sets × 8 Reps", unit: "Reps", defaultSets: ["8","8","8","8"], cue: "3-Sec Negative — lower the bar slowly for a full 3-second count." },
-          { id: "d1_5", name: "Flat Dumbbell Press", sets: "3 Sets × 12 Reps", unit: "Reps", defaultSets: ["12","12","12"], cue: "Controlled tempo; drive up without clanging dumbbells at the top." },
-          { id: "d1_6", name: "Incline Dumbbell Press", sets: "4 Sets × 12 Reps", unit: "Reps", defaultSets: ["12","12","12","12"], cue: "Upper chest focus; keep shoulder blades retracted on the bench." },
-          { id: "d1_7", name: "Tricep Rope Pushdown", sets: "5 Sets × 15 Reps", unit: "Reps", defaultSets: ["15","15","15","15","15"], cue: "Flare/open the rope wide at the bottom for peak tricep contraction." },
-          { id: "d1_8", name: "Tricep Barbell Press", sets: "4 Sets × 8–10 Reps", unit: "Reps", defaultSets: ["10","10","8","8"], cue: "Close-grip compound movement for overall tricep thickness." },
-          { id: "d1_9", name: "Seated Dumbbell Extension", sets: "4 Sets × 12–15 Reps", unit: "Reps", defaultSets: ["15","15","12","12"], cue: "3-Sec Negative — lower behind head slowly to stretch the long head." }
+          { id: "d1_2", name: "Push-Ups", sets: "50 Reps Total", unit: "Reps", defaultSets: ["20","15","15"], mkHints: ["push-up", "push-ups", "push up"], cue: "Pre-exhaust the chest in as many sets as needed with strict form." },
+          { id: "d1_3", name: "Cross Cable Fly", sets: "5 Sets × 20 Reps", unit: "Reps", defaultSets: ["20","20","20","20","20"], mkHints: ["cable-fly", "cable-crossover", "standing-cable-chest-fly", "cable chest fly"], cue: "High-rep pump; focus on full chest stretch and tight inner squeeze." },
+          { id: "d1_4", name: "Flat Bench Press", sets: "4 Sets × 8 Reps", unit: "Reps", defaultSets: ["8","8","8","8"], mkHints: ["barbell-bench-press", "flat bench press"], cue: "3-Sec Negative — lower the bar slowly for a full 3-second count." },
+          { id: "d1_5", name: "Flat Dumbbell Press", sets: "3 Sets × 12 Reps", unit: "Reps", defaultSets: ["12","12","12"], mkHints: ["dumbbell-bench-press", "flat dumbbell bench press"], cue: "Controlled tempo; drive up without clanging dumbbells at the top." },
+          { id: "d1_6", name: "Incline Dumbbell Press", sets: "4 Sets × 12 Reps", unit: "Reps", defaultSets: ["12","12","12","12"], mkHints: ["incline-dumbbell-bench-press", "incline-dumbbell-press", "incline dumbbell press"], cue: "Upper chest focus; keep shoulder blades retracted on the bench." },
+          { id: "d1_7", name: "Tricep Rope Pushdown", sets: "5 Sets × 15 Reps", unit: "Reps", defaultSets: ["15","15","15","15","15"], mkHints: ["cable-rope-tricep-pushdown", "rope-tricep-pushdown", "tricep-rope-pushdown", "tricep pushdown"], cue: "Flare/open the rope wide at the bottom for peak tricep contraction." },
+          { id: "d1_8", name: "Tricep Barbell Press", sets: "4 Sets × 8–10 Reps", unit: "Reps", defaultSets: ["10","10","8","8"], mkHints: ["close-grip-barbell-bench-press", "close-grip-bench-press", "close grip bench press"], cue: "Close-grip compound movement for overall tricep thickness." },
+          { id: "d1_9", name: "Seated Dumbbell Extension", sets: "4 Sets × 12–15 Reps", unit: "Reps", defaultSets: ["15","15","12","12"], mkHints: ["seated-dumbbell-tricep-extension", "overhead-dumbbell-tricep-extension", "dumbbell overhead tricep extension"], cue: "3-Sec Negative — lower behind head slowly to stretch the long head." }
         ]
       },
       {
         type: "cooldown", label: "Phase 3 — Finisher & Cooldown",
         exercises: [
-          { id: "d1_10", name: "High Knees (Finisher)", sets: "4 Sets × 50 Reps", unit: "Reps", defaultSets: ["50","50","50","50"], cue: "Final metabolic spike; 30s rest between sets." },
-          { id: "d1_11", name: "Post-Workout Cardio", sets: "15 Mins Mild", unit: "Mins", defaultSets: ["15"], cue: "Mild treadmill walk/bike + chest & tricep stretching." }
+          { id: "d1_10", name: "High Knees (Finisher)", sets: "4 Sets × 50 Reps", unit: "Reps", defaultSets: ["50","50","50","50"], mkHints: ["high-knees", "high knee"], cue: "Final metabolic spike; 30s rest between sets." },
+          { id: "d1_11", name: "Post-Workout Cardio", sets: "15 Mins Mild", unit: "Mins", defaultSets: ["15"], mkHints: ["treadmill-walk", "walking", "treadmill-run", "treadmill"], cue: "Mild treadmill walk/bike + chest & tricep stretching." }
         ]
       }
     ]
@@ -1109,27 +1408,27 @@ const PROGRAM = [
       {
         type: "warmup", label: "Phase 1 — Warm-Up",
         exercises: [
-          { id: "d2_1", name: "High Knees", sets: "4 Sets × 50 Reps", unit: "Reps", defaultSets: ["50","50","50","50"], cue: "Focus on breathing and stay active to keep heart rate elevated." }
+          { id: "d2_1", name: "High Knees", sets: "4 Sets × 50 Reps", unit: "Reps", defaultSets: ["50","50","50","50"], mkHints: ["high-knees", "high knee"], cue: "Focus on breathing and stay active to keep heart rate elevated." }
         ]
       },
       {
         type: "main", label: "Phase 2 — Main Program (Back & Biceps)",
         exercises: [
-          { id: "d2_2", name: "Pull-Ups", sets: "50 Reps Total", unit: "Reps", defaultSets: ["10","10","10","10","10"], cue: "Pre-exhaust back in sets of 5–10; squeeze at top and fully stretch lats at bottom." },
-          { id: "d2_3", name: "Reverse Grip Lat Pulldown", sets: "5 Sets × 8 Reps", unit: "Reps", defaultSets: ["8","8","8","8","8"], cue: "3-Sec Negative — chest out, slight lean back, pull down & count 3 full seconds up." },
-          { id: "d2_4", name: "Standing Rope Pullovers", sets: "5 Sets × 15 Reps", unit: "Reps", defaultSets: ["15","15","15","15","15"], cue: "Chest out; squeeze down firmly and spread the lats completely on the stretch." },
-          { id: "d2_5", name: "Wide Grip Seated Row", sets: "4 Sets × 12–15 Reps", unit: "Reps", defaultSets: ["15","15","12","12"], cue: "Underhand wide bar grip; lean forward slightly to stretch lats without rounding lower back." },
-          { id: "d2_6", name: "Dumbbell Row", sets: "4 Sets × 15–20 Reps", unit: "Reps", defaultSets: ["20","18","15","15"], cue: "Glutes out; allow slight natural torso play so your lats fully stretch and spread each rep." },
-          { id: "d2_7", name: "Barbell Curl", sets: "5 Sets × 10 Reps", unit: "Reps", defaultSets: ["10","10","10","10","10"], cue: "Medium grip, chest out; slow tempo focusing on peak squeeze and full stretch." },
-          { id: "d2_8", name: "Low Pulley Rope Hammer Curl", sets: "3 Sets × 20 Reps", unit: "Reps", defaultSets: ["20","20","20"], cue: "Strict 2-sec up / 2-sec down tempo hitting brachialis, short head, and long head." },
-          { id: "d2_9", name: "Spider Curls", sets: "4 Sets × 12–15 Reps", unit: "Reps", defaultSets: ["15","15","12","12"], cue: "Medium grip, elbows locked (no swinging); identical slow speed up and down." }
+          { id: "d2_2", name: "Pull-Ups", sets: "50 Reps Total", unit: "Reps", defaultSets: ["10","10","10","10","10"], mkHints: ["pull-ups", "pull-up", "pull up"], cue: "Pre-exhaust back in sets of 5–10; squeeze at top and fully stretch lats at bottom." },
+          { id: "d2_3", name: "Reverse Grip Lat Pulldown", sets: "5 Sets × 8 Reps", unit: "Reps", defaultSets: ["8","8","8","8","8"], mkHints: ["reverse-grip-lat-pulldown", "underhand-lat-pulldown", "lat-pulldown"], cue: "3-Sec Negative — chest out, slight lean back, pull down & count 3 full seconds up." },
+          { id: "d2_4", name: "Standing Rope Pullovers", sets: "5 Sets × 15 Reps", unit: "Reps", defaultSets: ["15","15","15","15","15"], mkHints: ["straight-arm-lat-pulldown", "cable-pullover", "rope pullover", "straight arm pulldown"], cue: "Chest out; squeeze down firmly and spread the lats completely on the stretch." },
+          { id: "d2_5", name: "Wide Grip Seated Row", sets: "4 Sets × 12–15 Reps", unit: "Reps", defaultSets: ["15","15","12","12"], mkHints: ["wide-grip-seated-cable-row", "seated-cable-row", "seated row"], cue: "Underhand wide bar grip; lean forward slightly to stretch lats without rounding lower back." },
+          { id: "d2_6", name: "Dumbbell Row", sets: "4 Sets × 15–20 Reps", unit: "Reps", defaultSets: ["20","18","15","15"], mkHints: ["one-arm-dumbbell-row", "dumbbell-row", "single arm dumbbell row"], cue: "Glutes out; allow slight natural torso play so your lats fully stretch and spread each rep." },
+          { id: "d2_7", name: "Barbell Curl", sets: "5 Sets × 10 Reps", unit: "Reps", defaultSets: ["10","10","10","10","10"], mkHints: ["barbell-bicep-curl", "barbell-curl", "barbell curl"], cue: "Medium grip, chest out; slow tempo focusing on peak squeeze and full stretch." },
+          { id: "d2_8", name: "Low Pulley Rope Hammer Curl", sets: "3 Sets × 20 Reps", unit: "Reps", defaultSets: ["20","20","20"], mkHints: ["cable-rope-hammer-curl", "rope-hammer-curl", "cable hammer curl", "hammer curl"], cue: "Strict 2-sec up / 2-sec down tempo hitting brachialis, short head, and long head." },
+          { id: "d2_9", name: "Spider Curls", sets: "4 Sets × 12–15 Reps", unit: "Reps", defaultSets: ["15","15","12","12"], mkHints: ["spider-curl", "barbell-spider-curl", "dumbbell-spider-curl", "preacher-curl"], cue: "Medium grip, elbows locked (no swinging); identical slow speed up and down." }
         ]
       },
       {
         type: "cooldown", label: "Phase 3 — Finisher & Cooldown",
         exercises: [
-          { id: "d2_10", name: "High Knees (Finisher)", sets: "4 Sets × 50 Reps", unit: "Reps", defaultSets: ["50","50","50","50"], cue: "Final heart-rate elevation before cooldown cardio." },
-          { id: "d2_11", name: "Post-Workout Cardio", sets: "20 Mins Mild", unit: "Mins", defaultSets: ["20"], cue: "Treadmill walk, bike, StairMaster, or elliptical (add 5 mins each day)." }
+          { id: "d2_10", name: "High Knees (Finisher)", sets: "4 Sets × 50 Reps", unit: "Reps", defaultSets: ["50","50","50","50"], mkHints: ["high-knees", "high knee"], cue: "Final heart-rate elevation before cooldown cardio." },
+          { id: "d2_11", name: "Post-Workout Cardio", sets: "20 Mins Mild", unit: "Mins", defaultSets: ["20"], mkHints: ["treadmill-walk", "walking", "elliptical", "stationary-bike"], cue: "Treadmill walk, bike, StairMaster, or elliptical (add 5 mins each day)." }
         ]
       }
     ]
@@ -1141,26 +1440,26 @@ const PROGRAM = [
       {
         type: "warmup", label: "Phase 1 — Warm-Up",
         exercises: [
-          { id: "d3_1", name: "High Knees", sets: "4 Sets × 50 Reps", unit: "Reps", defaultSets: ["50","50","50","50"], cue: "Do static/dynamic stretching first, then 50 high knees + short rest × 4." }
+          { id: "d3_1", name: "High Knees", sets: "4 Sets × 50 Reps", unit: "Reps", defaultSets: ["50","50","50","50"], mkHints: ["high-knees", "high knee"], cue: "Do static/dynamic stretching first, then 50 high knees + short rest × 4." }
         ]
       },
       {
         type: "main", label: "Phase 2 — Main Program (Shoulders & Abs)",
         exercises: [
-          { id: "d3_2", name: "Seated Arnold Press", sets: "5 Sets × 20 Reps", unit: "Reps", defaultSets: ["20","20","20","20","20"], cue: "Match elbow depth to shoulder flexibility; avoid forcing depth if joints feel tight." },
-          { id: "d3_3", name: "Alternate Front Raises", sets: "3 Sets × 20 Reps", unit: "Reps", defaultSets: ["20","20","20"], cue: "Core & chest tight, light-to-moderate weight, zero swinging; control both up and down." },
-          { id: "d3_4", name: "Lateral Side Raises", sets: "3 Sets × 20 Reps", unit: "Reps", defaultSets: ["20","20","20"], cue: "Tilt dumbbells down ~10%; raise and lower slowly on the exact same path." },
-          { id: "d3_5", name: "Bent-Over Delt Fly", sets: "3 Sets × 20 Reps", unit: "Reps", defaultSets: ["20","20","20"], cue: "3-Sec Negative — bend low, squeeze rear delts at top, lower slowly for 3 seconds." },
-          { id: "d3_6", name: "Barbell Push Press", sets: "5 Sets × 12 Reps", unit: "Reps", defaultSets: ["12","12","12","12","12"], cue: "Elbows tucked; extend arms fully overhead and slightly back with head through." },
-          { id: "d3_7", name: "Plank Hold", sets: "3 Sets × 60 Sec", unit: "Sec", defaultSets: ["60","60","60"], cue: "Feet closed, weight on elbows, hips slightly raised, squeeze abs hard; 20–25s rest." },
-          { id: "d3_8", name: "Curl-Ups", sets: "3 Sets × 15 Reps", unit: "Reps", defaultSets: ["15","15","15"], cue: "Knees bent, hands reaching up; slow crunch, squeeze and exhale at top." },
-          { id: "d3_9", name: "Hanging Leg Raises", sets: "3 Sets × 15 Reps", unit: "Reps", defaultSets: ["15","15","15"], cue: "3-Sec Negative lowering; bend knees slightly if straight legs are too challenging." }
+          { id: "d3_2", name: "Seated Arnold Press", sets: "5 Sets × 20 Reps", unit: "Reps", defaultSets: ["20","20","20","20","20"], mkHints: ["arnold-press", "seated-arnold-press", "arnold dumbbell press"], cue: "Match elbow depth to shoulder flexibility; avoid forcing depth if joints feel tight." },
+          { id: "d3_3", name: "Alternate Front Raises", sets: "3 Sets × 20 Reps", unit: "Reps", defaultSets: ["20","20","20"], mkHints: ["dumbbell-front-raise", "alternating-dumbbell-front-raise", "front raise"], cue: "Core & chest tight, light-to-moderate weight, zero swinging; control both up and down." },
+          { id: "d3_4", name: "Lateral Side Raises", sets: "3 Sets × 20 Reps", unit: "Reps", defaultSets: ["20","20","20"], mkHints: ["dumbbell-lateral-raise", "lateral-raise", "side raise"], cue: "Tilt dumbbells down ~10%; raise and lower slowly on the exact same path." },
+          { id: "d3_5", name: "Bent-Over Delt Fly", sets: "3 Sets × 20 Reps", unit: "Reps", defaultSets: ["20","20","20"], mkHints: ["bent-over-dumbbell-reverse-fly", "dumbbell-rear-delt-fly", "rear delt fly"], cue: "3-Sec Negative — bend low, squeeze rear delts at top, lower slowly for 3 seconds." },
+          { id: "d3_6", name: "Barbell Push Press", sets: "5 Sets × 12 Reps", unit: "Reps", defaultSets: ["12","12","12","12","12"], mkHints: ["barbell-push-press", "push-press", "overhead-press"], cue: "Elbows tucked; extend arms fully overhead and slightly back with head through." },
+          { id: "d3_7", name: "Plank Hold", sets: "3 Sets × 60 Sec", unit: "Sec", defaultSets: ["60","60","60"], mkHints: ["plank", "forearm-plank", "elbow plank"], cue: "Feet closed, weight on elbows, hips slightly raised, squeeze abs hard; 20–25s rest." },
+          { id: "d3_8", name: "Curl-Ups", sets: "3 Sets × 15 Reps", unit: "Reps", defaultSets: ["15","15","15"], mkHints: ["crunch", "abdominal-crunch", "sit-up", "curl up"], cue: "Knees bent, hands reaching up; slow crunch, squeeze and exhale at top." },
+          { id: "d3_9", name: "Hanging Leg Raises", sets: "3 Sets × 15 Reps", unit: "Reps", defaultSets: ["15","15","15"], mkHints: ["hanging-leg-raise", "hanging-knee-raise", "hanging leg raise"], cue: "3-Sec Negative lowering; bend knees slightly if straight legs are too challenging." }
         ]
       },
       {
         type: "cooldown", label: "Phase 3 — Cooldown",
         exercises: [
-          { id: "d3_10", name: "Cardio & Shoulder Stretch", sets: "25 Mins Mild", unit: "Mins", defaultSets: ["25"], cue: "Moderate cardio + shoulder mobility and core stretching." }
+          { id: "d3_10", name: "Cardio & Shoulder Stretch", sets: "25 Mins Mild", unit: "Mins", defaultSets: ["25"], mkHints: ["treadmill-walk", "shoulder-stretch", "walking"], cue: "Moderate cardio + shoulder mobility and core stretching." }
         ]
       }
     ]
@@ -1172,24 +1471,24 @@ const PROGRAM = [
       {
         type: "warmup", label: "Phase 1 — Warm-Up",
         exercises: [
-          { id: "d4_1", name: "High Knees", sets: "4 Sets × 50 Reps", unit: "Reps", defaultSets: ["50","50","50","50"], cue: "Warm up hips, knees, and ankles thoroughly before loading." }
+          { id: "d4_1", name: "High Knees", sets: "4 Sets × 50 Reps", unit: "Reps", defaultSets: ["50","50","50","50"], mkHints: ["high-knees", "high knee"], cue: "Warm up hips, knees, and ankles thoroughly before loading." }
         ]
       },
       {
         type: "main", label: "Phase 2 — Main Program (Legs)",
         exercises: [
-          { id: "d4_2", name: "Leg Extensions", sets: "6 Sets × 20 Reps", unit: "Reps", defaultSets: ["20","20","20","20","20","20"], cue: "High-rep quad pre-exhaust; squeeze firmly at full knee extension." },
-          { id: "d4_3", name: "Leg Curl", sets: "3 Sets × 15 Reps", unit: "Reps", defaultSets: ["15","15","15"], cue: "3-Sec Tempo — deliberate 3-second curl and controlled stretch for hamstrings." },
-          { id: "d4_4", name: "Stiff-Leg Deadlifts", sets: "5 Sets × 15 Reps", unit: "Reps", defaultSets: ["15","15","15","15","15"], cue: "Maintain neutral spine; hinge at hips to maximize hamstring stretch." },
-          { id: "d4_5", name: "Barbell Squats", sets: "8 Sets × 20 Reps", unit: "Reps", defaultSets: ["20","20","20","20","20","20","20","20"], cue: "High-rep endurance squats — pace breathing and maintain crisp depth across all 8 sets." },
-          { id: "d4_6", name: "Leg Press", sets: "5 Sets × 12–15 Reps", unit: "Reps", defaultSets: ["15","15","12","12","12"], cue: "Controlled descent; avoid locking out knees at the top." }
+          { id: "d4_2", name: "Leg Extensions", sets: "6 Sets × 20 Reps", unit: "Reps", defaultSets: ["20","20","20","20","20","20"], mkHints: ["leg-extension", "seated-leg-extension", "leg extension"], cue: "High-rep quad pre-exhaust; squeeze firmly at full knee extension." },
+          { id: "d4_3", name: "Leg Curl", sets: "3 Sets × 15 Reps", unit: "Reps", defaultSets: ["15","15","15"], mkHints: ["lying-leg-curl", "seated-leg-curl", "leg curl"], cue: "3-Sec Tempo — deliberate 3-second curl and controlled stretch for hamstrings." },
+          { id: "d4_4", name: "Stiff-Leg Deadlifts", sets: "5 Sets × 15 Reps", unit: "Reps", defaultSets: ["15","15","15","15","15"], mkHints: ["stiff-leg-deadlift", "romanian-deadlift", "barbell-romanian-deadlift", "dumbbell-romanian-deadlift"], cue: "Maintain neutral spine; hinge at hips to maximize hamstring stretch." },
+          { id: "d4_5", name: "Barbell Squats", sets: "8 Sets × 20 Reps", unit: "Reps", defaultSets: ["20","20","20","20","20","20","20","20"], mkHints: ["barbell-squat", "barbell-back-squat", "barbell squat"], cue: "High-rep endurance squats — pace breathing and maintain crisp depth across all 8 sets." },
+          { id: "d4_6", name: "Leg Press", sets: "5 Sets × 12–15 Reps", unit: "Reps", defaultSets: ["15","15","12","12","12"], mkHints: ["leg-press", "sled-leg-press", "45-degree-leg-press"], cue: "Controlled descent; avoid locking out knees at the top." }
         ]
       },
       {
         type: "cooldown", label: "Phase 3 — Calves Finisher & Cooldown",
         exercises: [
-          { id: "d4_7", name: "Standing Calf Raises", sets: "5 Sets × 20 Reps", unit: "Reps", defaultSets: ["20","20","20","20","20"], cue: "3-Sec Pause — hold peak contraction for a full 3 seconds at the top of every rep." },
-          { id: "d4_8", name: "Cooldown Walk & Stretch", sets: "25–30 Mins", unit: "Mins", defaultSets: ["25"], cue: "Light walk + thorough quad, hamstring, glute, and calf stretching." }
+          { id: "d4_7", name: "Standing Calf Raises", sets: "5 Sets × 20 Reps", unit: "Reps", defaultSets: ["20","20","20","20","20"], mkHints: ["standing-calf-raise", "calf-raise", "standing calf raise"], cue: "3-Sec Pause — hold peak contraction for a full 3 seconds at the top of every rep." },
+          { id: "d4_8", name: "Cooldown Walk & Stretch", sets: "25–30 Mins", unit: "Mins", defaultSets: ["25"], mkHints: ["treadmill-walk", "walking", "hamstring-stretch"], cue: "Light walk + thorough quad, hamstring, glute, and calf stretching." }
         ]
       }
     ]
@@ -1201,26 +1500,26 @@ const PROGRAM = [
       {
         type: "warmup", label: "Phase 1 — Warm-Up",
         exercises: [
-          { id: "d5_1", name: "High Knees", sets: "4 Sets × 50 Reps", unit: "Reps", defaultSets: ["50","50","50","50"], cue: "30s rest between sets to elevate heart rate before heavy upper-body volume." }
+          { id: "d5_1", name: "High Knees", sets: "4 Sets × 50 Reps", unit: "Reps", defaultSets: ["50","50","50","50"], mkHints: ["high-knees", "high knee"], cue: "30s rest between sets to elevate heart rate before heavy upper-body volume." }
         ]
       },
       {
         type: "main", label: "Phase 2 — Main Program (Chest & Back)",
         exercises: [
-          { id: "d5_2", name: "Flat Dumbbell Fly", sets: "3 Sets × 12–15 Reps", unit: "Reps", defaultSets: ["15","12","12"], cue: "Slight elbow bend; focus on wide chest stretch and controlled squeeze." },
-          { id: "d5_3", name: "Incline Dumbbell Fly", sets: "3 Sets × 12–15 Reps", unit: "Reps", defaultSets: ["15","12","12"], cue: "Upper-pectoral isolation; keep tension continuous." },
-          { id: "d5_4", name: "Incline Bench Press", sets: "5 Sets × 8 Reps", unit: "Reps", defaultSets: ["8","8","8","8","8"], cue: "Heavier compound lift targeting upper chest thickness." },
-          { id: "d5_5", name: "Decline Bench Press", sets: "5 Sets (20/15/12/10/8)", unit: "Reps", defaultSets: ["20","15","12","10","8"], cue: "Pyramid progression — increase load as reps drop each set." },
-          { id: "d5_6", name: "Lat Pulldown", sets: "4 Sets × 10–12 Reps", unit: "Reps", defaultSets: ["12","12","10","10"], cue: "Pull elbows down toward ribs; full overhead lat stretch." },
-          { id: "d5_7", name: "Seated Row", sets: "5 Sets × 12–15 Reps", unit: "Reps", defaultSets: ["15","15","12","12","12"], cue: "Squeeze shoulder blades cleanly without swinging lower back." },
-          { id: "d5_8", name: "Barbell Row", sets: "5 Sets × 15 Reps", unit: "Reps", defaultSets: ["15","15","15","15","15"], cue: "Flat back hinge; drive elbows back for mid-back thickness." },
-          { id: "d5_9", name: "One-Arm Dumbbell Row", sets: "3 Sets × 12–15 Reps", unit: "Reps", defaultSets: ["15","12","12"], cue: "Unilateral lat sweep — full stretch and squeeze each arm." }
+          { id: "d5_2", name: "Flat Dumbbell Fly", sets: "3 Sets × 12–15 Reps", unit: "Reps", defaultSets: ["15","12","12"], mkHints: ["dumbbell-fly", "dumbbell-chest-fly", "flat dumbbell fly"], cue: "Slight elbow bend; focus on wide chest stretch and controlled squeeze." },
+          { id: "d5_3", name: "Incline Dumbbell Fly", sets: "3 Sets × 12–15 Reps", unit: "Reps", defaultSets: ["15","12","12"], mkHints: ["incline-dumbbell-fly", "incline-dumbbell-chest-fly", "incline dumbbell fly"], cue: "Upper-pectoral isolation; keep tension continuous." },
+          { id: "d5_4", name: "Incline Bench Press", sets: "5 Sets × 8 Reps", unit: "Reps", defaultSets: ["8","8","8","8","8"], mkHints: ["incline-barbell-bench-press", "incline-bench-press", "incline barbell press"], cue: "Heavier compound lift targeting upper chest thickness." },
+          { id: "d5_5", name: "Decline Bench Press", sets: "5 Sets (20/15/12/10/8)", unit: "Reps", defaultSets: ["20","15","12","10","8"], mkHints: ["decline-barbell-bench-press", "decline-bench-press", "decline press"], cue: "Pyramid progression — increase load as reps drop each set." },
+          { id: "d5_6", name: "Lat Pulldown", sets: "4 Sets × 10–12 Reps", unit: "Reps", defaultSets: ["12","12","10","10"], mkHints: ["lat-pulldown", "wide-grip-lat-pulldown", "cable-lat-pulldown"], cue: "Pull elbows down toward ribs; full overhead lat stretch." },
+          { id: "d5_7", name: "Seated Row", sets: "5 Sets × 12–15 Reps", unit: "Reps", defaultSets: ["15","15","12","12","12"], mkHints: ["seated-cable-row", "seated-row", "cable row"], cue: "Squeeze shoulder blades cleanly without swinging lower back." },
+          { id: "d5_8", name: "Barbell Row", sets: "5 Sets × 15 Reps", unit: "Reps", defaultSets: ["15","15","15","15","15"], mkHints: ["barbell-row", "bent-over-barbell-row", "barbell bent over row"], cue: "Flat back hinge; drive elbows back for mid-back thickness." },
+          { id: "d5_9", name: "One-Arm Dumbbell Row", sets: "3 Sets × 12–15 Reps", unit: "Reps", defaultSets: ["15","12","12"], mkHints: ["one-arm-dumbbell-row", "single-arm-dumbbell-row", "dumbbell row"], cue: "Unilateral lat sweep — full stretch and squeeze each arm." }
         ]
       },
       {
         type: "cooldown", label: "Phase 3 — Cooldown",
         exercises: [
-          { id: "d5_10", name: "Post-Workout Cardio", sets: "30 Mins Mild", unit: "Mins", defaultSets: ["30"], cue: "Incline walk/cardio + doorway chest and lat stretches." }
+          { id: "d5_10", name: "Post-Workout Cardio", sets: "30 Mins Mild", unit: "Mins", defaultSets: ["30"], mkHints: ["treadmill-walk", "walking", "incline-treadmill-walk"], cue: "Incline walk/cardio + doorway chest and lat stretches." }
         ]
       }
     ]
@@ -1232,26 +1531,26 @@ const PROGRAM = [
       {
         type: "warmup", label: "Phase 1 — Warm-Up",
         exercises: [
-          { id: "d6_1", name: "High Knees", sets: "4 Sets × 50 Reps", unit: "Reps", defaultSets: ["50","50","50","50"], cue: "30s break between sets after stretching to elevate heart rate." }
+          { id: "d6_1", name: "High Knees", sets: "4 Sets × 50 Reps", unit: "Reps", defaultSets: ["50","50","50","50"], mkHints: ["high-knees", "high knee"], cue: "30s break between sets after stretching to elevate heart rate." }
         ]
       },
       {
         type: "main", label: "Phase 2 — Main Program (Arms)",
         exercises: [
-          { id: "d6_2", name: "Alternate Bicep Curl", sets: "3 Sets × 12 Reps", unit: "Reps", defaultSets: ["12","12","12"], cue: "Chest out, shoulders back; squeeze at top and count 3 seconds down." },
-          { id: "d6_3", name: "Barbell Curl", sets: "5 Sets × 8–10 Reps", unit: "Reps", defaultSets: ["10","10","10","8","8"], cue: "Shoulder blades locked; curl up, squeeze, strict 3-second negative lowering." },
-          { id: "d6_4", name: "One-Arm Concentration Curl", sets: "3 Sets × 20 Reps", unit: "Reps", defaultSets: ["20","20","20"], cue: "Brace elbow against thigh; squeeze for peak height and lower slowly." },
-          { id: "d6_5", name: "High Pulley Concentration Curl", sets: "3 Sets × 20 Reps", unit: "Reps", defaultSets: ["20","20","20"], cue: "Close grip, keep elbows high and curl bar above forehead; slow stretch for growth." },
-          { id: "d6_6", name: "Tricep Pushdown (Rope)", sets: "5 Sets × 15 Reps", unit: "Reps", defaultSets: ["15","15","15","15","15"], cue: "Open rope wide at bottom; slight elbow play is fine as long as shoulders don't take over." },
-          { id: "d6_7", name: "Skull Crushers / Press Superset", sets: "5 Sets × 10 / 10 Reps", unit: "Reps", defaultSets: ["20","20","20","20","20"], cue: "10 strict lying skull crushers straight into 10 close-grip presses below chest line." },
-          { id: "d6_8", name: "Diamond Push-Ups (Finisher)", sets: "100 Reps Total", unit: "Reps", defaultSets: ["25","25","25","25"], cue: "Drop-set: hips slightly high; drop to knees when fatigued and don't stop until all 100 are done." }
+          { id: "d6_2", name: "Alternate Bicep Curl", sets: "3 Sets × 12 Reps", unit: "Reps", defaultSets: ["12","12","12"], mkHints: ["alternating-dumbbell-curl", "dumbbell-bicep-curl", "alternating bicep curl"], cue: "Chest out, shoulders back; squeeze at top and count 3 seconds down." },
+          { id: "d6_3", name: "Barbell Curl", sets: "5 Sets × 8–10 Reps", unit: "Reps", defaultSets: ["10","10","10","8","8"], mkHints: ["barbell-bicep-curl", "barbell-curl", "barbell curl"], cue: "Shoulder blades locked; curl up, squeeze, strict 3-second negative lowering." },
+          { id: "d6_4", name: "One-Arm Concentration Curl", sets: "3 Sets × 20 Reps", unit: "Reps", defaultSets: ["20","20","20"], mkHints: ["concentration-curl", "dumbbell-concentration-curl", "concentration curl"], cue: "Brace elbow against thigh; squeeze for peak height and lower slowly." },
+          { id: "d6_5", name: "High Pulley Concentration Curl", sets: "3 Sets × 20 Reps", unit: "Reps", defaultSets: ["20","20","20"], mkHints: ["high-cable-curl", "overhead-cable-curl", "cable-curl", "cable bicep curl"], cue: "Close grip, keep elbows high and curl bar above forehead; slow stretch for growth." },
+          { id: "d6_6", name: "Tricep Pushdown (Rope)", sets: "5 Sets × 15 Reps", unit: "Reps", defaultSets: ["15","15","15","15","15"], mkHints: ["cable-rope-tricep-pushdown", "rope-tricep-pushdown", "tricep pushdown"], cue: "Open rope wide at bottom; slight elbow play is fine as long as shoulders don't take over." },
+          { id: "d6_7", name: "Skull Crushers / Press Superset", sets: "5 Sets × 10 / 10 Reps", unit: "Reps", defaultSets: ["20","20","20","20","20"], mkHints: ["skull-crusher", "ez-bar-skull-crusher", "barbell-skull-crusher", "lying-tricep-extension"], cue: "10 strict lying skull crushers straight into 10 close-grip presses below chest line." },
+          { id: "d6_8", name: "Diamond Push-Ups (Finisher)", sets: "100 Reps Total", unit: "Reps", defaultSets: ["25","25","25","25"], mkHints: ["diamond-push-up", "diamond-push-ups", "close-grip-push-up"], cue: "Drop-set: hips slightly high; drop to knees when fatigued and don't stop until all 100 are done." }
         ]
       },
       {
         type: "cooldown", label: "Phase 3 — Finisher & Cooldown",
         exercises: [
-          { id: "d6_9", name: "High Knees (Finisher)", sets: "4 Sets × 50 Reps", unit: "Reps", defaultSets: ["50","50","50","50"], cue: "Post-lifting metabolic finisher." },
-          { id: "d6_10", name: "Post-Workout Cardio", sets: "35 Mins Mild", unit: "Mins", defaultSets: ["35"], cue: "35 minutes steady-state mild cardio to maximize fat burn." }
+          { id: "d6_9", name: "High Knees (Finisher)", sets: "4 Sets × 50 Reps", unit: "Reps", defaultSets: ["50","50","50","50"], mkHints: ["high-knees", "high knee"], cue: "Post-lifting metabolic finisher." },
+          { id: "d6_10", name: "Post-Workout Cardio", sets: "35 Mins Mild", unit: "Mins", defaultSets: ["35"], mkHints: ["treadmill-walk", "walking", "stationary-bike"], cue: "35 minutes steady-state mild cardio to maximize fat burn." }
         ]
       }
     ]
@@ -1263,25 +1562,25 @@ const PROGRAM = [
       {
         type: "warmup", label: "Phase 1 — Warm-Up",
         exercises: [
-          { id: "d7_1", name: "High Knees", sets: "4 Sets × 50 Reps", unit: "Reps", defaultSets: ["50","50","50","50"], cue: "3–4 mins stretching first; keep hands steady, 30s rest between sets." }
+          { id: "d7_1", name: "High Knees", sets: "4 Sets × 50 Reps", unit: "Reps", defaultSets: ["50","50","50","50"], mkHints: ["high-knees", "high knee"], cue: "3–4 mins stretching first; keep hands steady, 30s rest between sets." }
         ]
       },
       {
         type: "main", label: "Phase 2 — Main Program (Shoulders & Abs)",
         exercises: [
-          { id: "d7_2", name: "Side Raises", sets: "5 Sets × 15 Reps", unit: "Reps", defaultSets: ["15","15","15","15","15"], cue: "3-Sec Tempo — 3 seconds up, 3 seconds down; strict form, no momentum." },
-          { id: "d7_3", name: "Bent-Over Fly", sets: "5 Sets × 15 Reps", unit: "Reps", defaultSets: ["15","15","15","15","15"], cue: "2-Sec Tempo — 2s up / 2s down to protect rotator cuffs; emphasize negative stretch." },
-          { id: "d7_4", name: "Low Pulley Front Raises", sets: "3 Sets × 20 Reps", unit: "Reps", defaultSets: ["20","20","20"], cue: "3-Sec Negative — rope attachment, slight forward lean, core braced tight, slow 3s lower." },
-          { id: "d7_5", name: "Seated Shoulder Press", sets: "6 Sets (20/15/10/8/6/20)", unit: "Reps", defaultSets: ["20","15","10","8","6","20"], cue: "Increase weight 20→6, then drop weight for final 20; lower to 90° or comfortable flexibility." },
-          { id: "d7_6", name: "Alternate Front Raises", sets: "3 Sets × 20 / Arm", unit: "Reps", defaultSets: ["20","20","20"], cue: "Count 1-1, 2-2 up to 20-20 with continuous rhythm and no pause." },
-          { id: "d7_7", name: "Wide-Grip Upright Row", sets: "100 Reps Total", unit: "Reps", defaultSets: ["35","35","30"], cue: "1-set light pre-weighted bar finisher; hands outside shoulder width, slight lean back." },
-          { id: "d7_8", name: "Hanging Leg Raises", sets: "5 Sets × 20 Reps", unit: "Reps", defaultSets: ["20","20","20","20","20"], cue: "Legs straight if core allows, or bend knees slightly; strict controlled reps." }
+          { id: "d7_2", name: "Side Raises", sets: "5 Sets × 15 Reps", unit: "Reps", defaultSets: ["15","15","15","15","15"], mkHints: ["dumbbell-lateral-raise", "lateral-raise"], cue: "3-Sec Tempo — 3 seconds up, 3 seconds down; strict form, no momentum." },
+          { id: "d7_3", name: "Bent-Over Fly", sets: "5 Sets × 15 Reps", unit: "Reps", defaultSets: ["15","15","15","15","15"], mkHints: ["bent-over-dumbbell-reverse-fly", "dumbbell-rear-delt-fly", "rear delt fly"], cue: "2-Sec Tempo — 2s up / 2s down to protect rotator cuffs; emphasize negative stretch." },
+          { id: "d7_4", name: "Low Pulley Front Raises", sets: "3 Sets × 20 Reps", unit: "Reps", defaultSets: ["20","20","20"], mkHints: ["cable-front-raise", "rope-front-raise", "front-raise"], cue: "3-Sec Negative — rope attachment, slight forward lean, core braced tight, slow 3s lower." },
+          { id: "d7_5", name: "Seated Shoulder Press", sets: "6 Sets (20/15/10/8/6/20)", unit: "Reps", defaultSets: ["20","15","10","8","6","20"], mkHints: ["seated-dumbbell-shoulder-press", "dumbbell-shoulder-press", "shoulder press"], cue: "Increase weight 20→6, then drop weight for final 20; lower to 90° or comfortable flexibility." },
+          { id: "d7_6", name: "Alternate Front Raises", sets: "3 Sets × 20 / Arm", unit: "Reps", defaultSets: ["20","20","20"], mkHints: ["alternating-dumbbell-front-raise", "dumbbell-front-raise", "front raise"], cue: "Count 1-1, 2-2 up to 20-20 with continuous rhythm and no pause." },
+          { id: "d7_7", name: "Wide-Grip Upright Row", sets: "100 Reps Total", unit: "Reps", defaultSets: ["35","35","30"], mkHints: ["barbell-upright-row", "upright-row", "wide grip upright row"], cue: "1-set light pre-weighted bar finisher; hands outside shoulder width, slight lean back." },
+          { id: "d7_8", name: "Hanging Leg Raises", sets: "5 Sets × 20 Reps", unit: "Reps", defaultSets: ["20","20","20","20","20"], mkHints: ["hanging-leg-raise", "hanging-knee-raise", "hanging leg raise"], cue: "Legs straight if core allows, or bend knees slightly; strict controlled reps." }
         ]
       },
       {
         type: "cooldown", label: "Phase 3 — Cooldown",
         exercises: [
-          { id: "d7_9", name: "Incline Treadmill Cardio", sets: "35 Mins", unit: "Mins", defaultSets: ["35"], cue: "Mild walk at 3.0–3.5 speed with 5–6% incline." }
+          { id: "d7_9", name: "Incline Treadmill Cardio", sets: "35 Mins", unit: "Mins", defaultSets: ["35"], mkHints: ["treadmill-walk", "incline-treadmill-walk", "walking"], cue: "Mild walk at 3.0–3.5 speed with 5–6% incline." }
         ]
       }
     ]
@@ -1293,24 +1592,24 @@ const PROGRAM = [
       {
         type: "warmup", label: "Phase 1 — Warm-Up",
         exercises: [
-          { id: "d8_1", name: "High Knees", sets: "4 Sets × 50 Reps", unit: "Reps", defaultSets: ["50","50","50","50"], cue: "30s rest; inhale through nose, exhale through mouth to maximize fat oxidation." }
+          { id: "d8_1", name: "High Knees", sets: "4 Sets × 50 Reps", unit: "Reps", defaultSets: ["50","50","50","50"], mkHints: ["high-knees", "high knee"], cue: "30s rest; inhale through nose, exhale through mouth to maximize fat oxidation." }
         ]
       },
       {
         type: "main", label: "Phase 2 — Main Program (Home Full Body)",
         exercises: [
-          { id: "d8_2", name: "Push-Ups", sets: "10 Sets × 10 Reps", unit: "Reps", defaultSets: ["10","10","10","10","10","10","10","10","10","10"], cue: "100 total reps; 30s break between sets for maximum upper-body pump." },
-          { id: "d8_3", name: "Wall Sits", sets: "3 Sets × 60 Sec", unit: "Sec", defaultSets: ["60","60","60"], cue: "Back flat to wall, core tight, tension on quads & glutes; 1-min rest between sets." },
-          { id: "d8_4", name: "Dumbbell Squat Presses", sets: "6 Sets × 20 Reps", unit: "Reps", defaultSets: ["20","20","20","20","20","20"], cue: "Shoulder-width stance; squat deep and press dumbbells overhead at a slight acute angle." },
-          { id: "d8_5", name: "Jumping Jacks", sets: "3 Sets × 25 Reps", unit: "Reps", defaultSets: ["25","25","25"], cue: "Cardio spike between strength blocks; controlled nasal inhale / mouth exhale." },
-          { id: "d8_6", name: "Beginner Burpees", sets: "100 Reps Total", unit: "Reps", defaultSets: ["25","25","25","25"], cue: "Lay flat on floor and stand straight up (no jump); split into 2–4 sets with minimal rest." },
-          { id: "d8_7", name: "Curl-Ups", sets: "100 Reps Total", unit: "Reps", defaultSets: ["25","25","25","25"], cue: "Anchor feet or have a partner hold them; chest up, squeeze abs hard for all 100 reps." }
+          { id: "d8_2", name: "Push-Ups", sets: "10 Sets × 10 Reps", unit: "Reps", defaultSets: ["10","10","10","10","10","10","10","10","10","10"], mkHints: ["push-up", "push-ups", "push up"], cue: "100 total reps; 30s break between sets for maximum upper-body pump." },
+          { id: "d8_3", name: "Wall Sits", sets: "3 Sets × 60 Sec", unit: "Sec", defaultSets: ["60","60","60"], mkHints: ["wall-sit", "wall sit"], cue: "Back flat to wall, core tight, tension on quads & glutes; 1-min rest between sets." },
+          { id: "d8_4", name: "Dumbbell Squat Presses", sets: "6 Sets × 20 Reps", unit: "Reps", defaultSets: ["20","20","20","20","20","20"], mkHints: ["dumbbell-thruster", "dumbbell-squat-to-press", "thruster", "squat press"], cue: "Shoulder-width stance; squat deep and press dumbbells overhead at a slight acute angle." },
+          { id: "d8_5", name: "Jumping Jacks", sets: "3 Sets × 25 Reps", unit: "Reps", defaultSets: ["25","25","25"], mkHints: ["jumping-jacks", "jumping-jack", "jumping jack"], cue: "Cardio spike between strength blocks; controlled nasal inhale / mouth exhale." },
+          { id: "d8_6", name: "Beginner Burpees", sets: "100 Reps Total", unit: "Reps", defaultSets: ["25","25","25","25"], mkHints: ["burpee", "burpees", "half-burpee"], cue: "Lay flat on floor and stand straight up (no jump); split into 2–4 sets with minimal rest." },
+          { id: "d8_7", name: "Curl-Ups", sets: "100 Reps Total", unit: "Reps", defaultSets: ["25","25","25","25"], mkHints: ["crunch", "sit-up", "abdominal-crunch"], cue: "Anchor feet or have a partner hold them; chest up, squeeze abs hard for all 100 reps." }
         ]
       },
       {
         type: "cooldown", label: "Phase 3 — Cooldown",
         exercises: [
-          { id: "d8_8", name: "Mild Post-Workout Cardio", sets: "30–35 Mins", unit: "Mins", defaultSets: ["35"], cue: "Steady mild cardio (walk/bike/jog); complete Days 1–7 before attempting Day 8." }
+          { id: "d8_8", name: "Mild Post-Workout Cardio", sets: "30–35 Mins", unit: "Mins", defaultSets: ["35"], mkHints: ["treadmill-walk", "walking", "jogging"], cue: "Steady mild cardio (walk/bike/jog); complete Days 1–7 before attempting Day 8." }
         ]
       }
     ]
@@ -1322,23 +1621,25 @@ PROGRAM.forEach(d => d.phases.forEach(p => p.exercises.forEach(e => {
   EXERCISE_LOOKUP[e.id] = Object.assign({ day: d.day, phase: p.type }, e);
 })));
 
-const STORAGE_KEY = "aesthetic_mode_on_v2";
-const LEGACY_KEY = "aesthetic_mode_on_v1";
+const STORAGE_KEY = "aesthetic_mode_on_v3";
+const LEGACY_KEYS = ["aesthetic_mode_on_v2", "aesthetic_mode_on_v1"];
 
 function defaultState() {
   return {
-    version: 2,
+    version: 3,
     cycle: 1,
     cycleDay: 1,
     selectedDay: 1,
-    settings: { autoTimerSec: 0, showCharts: true },
+    settings: { autoTimerSec: 0, showCharts: true, autoCacheVideo: true },
     checks: {},
-    setLogs: {},      // exId -> [{ weight, reps, rpe, done, target }]
-    exNotes: {},      // exId -> string
-    lastSession: {},  // exId -> { date, volume, best1rm, maxWeight, sets: [...] }
-    metrics: [],      // [{ id, date, weight, bf, waist, chest, shoulders, arms, thighs, calves }]
-    habits: [],       // [{ id, date, protein, cals, water, sleep, steps, cardio }]
-    logs: []          // [{ id, date, cycle, day, title, totalVolume, setsDone, setsTotal, exercises: [...] }]
+    setLogs: {},
+    exNotes: {},
+    lastSession: {},
+    customMoveKitMap: {},  // exId -> movekit slug
+    customDayExercises: {}, // dayNum -> [{ id, name, sets, unit, defaultSets, cue, mkSlug }]
+    metrics: [],
+    habits: [],
+    logs: []
   };
 }
 
@@ -1352,28 +1653,28 @@ function migrateState(rawObj) {
   const base = defaultState();
   if (!rawObj || typeof rawObj !== "object") return base;
   const merged = Object.assign(base, rawObj);
-  merged.settings = Object.assign({ autoTimerSec: 0, showCharts: true }, rawObj.settings || {});
+  merged.settings = Object.assign({ autoTimerSec: 0, showCharts: true, autoCacheVideo: true }, rawObj.settings || {});
   merged.setLogs = merged.setLogs || {};
   merged.exNotes = merged.exNotes || {};
   merged.lastSession = merged.lastSession || {};
+  merged.customMoveKitMap = merged.customMoveKitMap || {};
+  merged.customDayExercises = merged.customDayExercises || {};
   merged.metrics = Array.isArray(merged.metrics) ? merged.metrics : [];
   merged.habits = Array.isArray(merged.habits) ? merged.habits : [];
   merged.logs = Array.isArray(merged.logs) ? merged.logs : [];
 
-  // Migrate v1 single inputs -> v2 multi-set setLogs
   if (rawObj.inputs && typeof rawObj.inputs === "object") {
     Object.keys(rawObj.inputs).forEach(exId => {
       if (!merged.setLogs[exId]) {
         const old = rawObj.inputs[exId] || {};
         const def = EXERCISE_LOOKUP[exId];
-        const rows = (def ? def.defaultSets : [""]).map((t, idx) => ({
+        merged.setLogs[exId] = (def ? def.defaultSets : [""]).map((t, idx) => ({
           weight: idx === 0 ? (old.weight || "") : "",
           reps: idx === 0 ? (old.reps || "") : "",
           rpe: "",
           done: !!merged.checks[exId],
           target: t
         }));
-        merged.setLogs[exId] = rows;
         if (old.note) merged.exNotes[exId] = old.note;
       }
     });
@@ -1383,8 +1684,7 @@ function migrateState(rawObj) {
       if (!merged.lastSession[exId]) {
         const lw = rawObj.lastWeights[exId];
         if (lw && (lw.weight || lw.reps)) {
-          const w = parseFloat(lw.weight) || 0;
-          const r = parseFloat(lw.reps) || 0;
+          const w = parseFloat(lw.weight) || 0, r = parseFloat(lw.reps) || 0;
           merged.lastSession[exId] = {
             date: lw.date || "",
             volume: w * r,
@@ -1396,7 +1696,7 @@ function migrateState(rawObj) {
       }
     });
   }
-  merged.version = 2;
+  merged.version = 3;
   return merged;
 }
 
@@ -1408,16 +1708,32 @@ function loadState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
       return parsed;
     }
-    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY);
+    let raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) {
+      for (const k of LEGACY_KEYS) { raw = localStorage.getItem(k); if (raw) break; }
+    }
     if (raw) return migrateState(JSON.parse(raw));
   } catch (e) {}
   return defaultState();
 }
 
 let state = loadState();
-let uiCollapsed = {};       // exId -> bool
+let uiCollapsed = {};
+let uiInlineDemo = {};    // exId -> bool
 let uiChartOpen = state.settings.showCharts !== false;
 let activeMetricChart = "weight";
+
+/* MOVEKIT CATALOG & OFFLINE MEDIA CACHE STATE */
+let movekitCatalog = [];
+let movekitBySlug = {};
+let cachedVideoSlugs = new Set();
+let cachedPosterSlugs = new Set();
+let cachedTotalBytes = 0;
+let libFiltered = [];
+let libVisibleLimit = 48;
+let libOfflineOnly = false;
+let pendingRebindExId = null;
+let autoMatchCache = {};
 
 function persistState() {
   const json = JSON.stringify(state);
@@ -1432,7 +1748,7 @@ function showToast(msg) {
   t.textContent = msg;
   t.style.display = "block";
   clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 2200);
+  window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 2300);
 }
 
 function openConfirmModal(title, msg, onConfirm) {
@@ -1442,14 +1758,569 @@ function openConfirmModal(title, msg, onConfirm) {
   btn.onclick = () => { closeConfirmModal(); onConfirm(); };
   document.getElementById("confirmModal").classList.add("open");
 }
-function closeConfirmModal() {
-  document.getElementById("confirmModal").classList.remove("open");
+function closeConfirmModal() { document.getElementById("confirmModal").classList.remove("open"); }
+
+function formatBytes(bytes) {
+  if (!bytes || bytes <= 0) return "0 MB";
+  const mb = bytes / (1024 * 1024);
+  return mb < 1 ? (bytes / 1024).toFixed(0) + " KB" : mb.toFixed(1) + " MB";
+}
+
+function normalizeStr(s) {
+  return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+function sanitizeSlug(slug) {
+  return String(slug || "").replace(/[^a-zA-Z0-9_-]/g, "");
+}
+
+function getPosterURL(mk) {
+  if (!mk) return "";
+  const safe = sanitizeSlug(mk.slug);
+  if (window.__IS_NATIVE_IOS__ && cachedPosterSlugs.has(safe)) {
+    return `media/posters/${safe}.webp`;
+  }
+  return mk.poster || "";
+}
+
+function getVideoURL(mk) {
+  if (!mk) return "";
+  const safe = sanitizeSlug(mk.slug);
+  if (window.__IS_NATIVE_IOS__ && cachedVideoSlugs.has(safe)) {
+    return `media/videos/${safe}.mp4`;
+  }
+  return mk.preview || "";
+}
+
+function isVideoOffline(slug) {
+  return cachedVideoSlugs.has(sanitizeSlug(slug));
+}
+
+function resolveMoveKitForExercise(ex) {
+  if (!movekitCatalog.length) return null;
+  if (state.customMoveKitMap && state.customMoveKitMap[ex.id] && movekitBySlug[state.customMoveKitMap[ex.id]]) {
+    return movekitBySlug[state.customMoveKitMap[ex.id]];
+  }
+  if (ex.mkSlug && movekitBySlug[ex.mkSlug]) return movekitBySlug[ex.mkSlug];
+  if (autoMatchCache[ex.id]) return autoMatchCache[ex.id];
+
+  const hints = (ex.mkHints || [ex.name]).map(h => h.toLowerCase());
+  // 1. Exact slug check
+  for (const h of hints) {
+    if (movekitBySlug[h]) {
+      autoMatchCache[ex.id] = movekitBySlug[h];
+      return movekitBySlug[h];
+    }
+  }
+
+  // 2. Scored search across canonical names & aliases
+  const normHints = [normalizeStr(ex.name), ...hints.map(normalizeStr)].filter(Boolean);
+  const queryTokens = Array.from(new Set(normHints.join(" ").split(" ").filter(w => w.length > 2)));
+
+  let best = null, bestScore = 0;
+  for (const mk of movekitCatalog) {
+    let score = 0;
+    const mkSlugNorm = normalizeStr(mk.slug);
+    const mkNameNorm = normalizeStr(mk.name);
+    const mkAliases = (mk.aliases || []).map(normalizeStr);
+    const allNames = [mkNameNorm, mkSlugNorm, ...mkAliases];
+
+    for (const h of normHints) {
+      if (allNames.includes(h)) score = Math.max(score, 900);
+      else if (mkNameNorm.includes(h) || h.includes(mkNameNorm)) score = Math.max(score, 520);
+      else if (mkAliases.some(a => a.includes(h) || h.includes(a))) score = Math.max(score, 460);
+    }
+
+    const hay = allNames.join(" ") + " " + (mk.equipment || []).join(" ").toLowerCase();
+    let hits = 0;
+    for (const t of queryTokens) {
+      if (hay.includes(t)) hits += 1;
+    }
+    score += hits * 45;
+    if (score > bestScore) { bestScore = score; best = mk; }
+  }
+
+  if (best && bestScore >= 90) {
+    autoMatchCache[ex.id] = best;
+    return best;
+  }
+  return null;
+}
+
+async function loadMoveKitCatalog(allowRemoteFallback = true) {
+  try {
+    let data = null;
+    try {
+      const res = await fetch("movekit-exercises.json", { cache: "no-store" });
+      if (res.ok) data = await res.json();
+    } catch (e) {}
+
+    if ((!data || !Array.isArray(data.exercises) || data.exercises.length === 0) && allowRemoteFallback) {
+      if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.movekitSyncCatalog) {
+        window.webkit.messageHandlers.movekitSyncCatalog.postMessage("auto");
+      } else {
+        const r2 = await fetch(MOVEKIT_CDN);
+        if (r2.ok) data = await r2.json();
+      }
+    }
+
+    if (data && Array.isArray(data.exercises) && data.exercises.length > 0) {
+      movekitCatalog = data.exercises;
+      movekitBySlug = {};
+      autoMatchCache = {};
+      movekitCatalog.forEach(e => {
+        movekitBySlug[e.slug] = e;
+        e._search = [
+          e.name, e.slug,
+          ...(e.aliases || []),
+          ...(e.primaryMuscles || []),
+          ...(e.secondaryMuscles || []),
+          ...(e.equipment || []),
+          ...(e.movementPattern || [])
+        ].join(" ").toLowerCase();
+      });
+      populateLibraryFilters();
+      onLibFilterChange();
+      renderWorkout();
+      updateCacheUI();
+    } else {
+      updateCacheUI();
+    }
+  } catch (e) {
+    updateCacheUI();
+  }
+}
+
+function requestNativeCacheStatus() {
+  if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.movekitGetCacheStatus) {
+    window.webkit.messageHandlers.movekitGetCacheStatus.postMessage("status");
+  }
+}
+
+/* NATIVE SWIFT CALLBACKS */
+window.__onMoveKitCacheStatus = function(status) {
+  cachedVideoSlugs = new Set(status.videos || []);
+  cachedPosterSlugs = new Set(status.posters || []);
+  cachedTotalBytes = status.totalBytes || 0;
+  updateCacheUI();
+  if (document.getElementById("tab-library").classList.contains("active")) renderLibraryGrid();
+};
+
+window.__onMoveKitCatalogSynced = function(ok, count) {
+  if (ok) {
+    showToast(`Synced ${count} MoveKit exercises!`);
+    loadMoveKitCatalog(false);
+  } else {
+    showToast("Could not reach MoveKit CDN (offline?)");
+  }
+};
+
+window.__onMoveKitMediaCached = function(info) {
+  if (info.hasVideo) cachedVideoSlugs.add(info.slug);
+  if (info.hasPoster) cachedPosterSlugs.add(info.slug);
+  if (typeof info.totalBytes === "number") cachedTotalBytes = info.totalBytes;
+  updateCacheUI();
+  const btn = document.getElementById("tutSaveOfflineBtn");
+  if (btn && btn.dataset.slug === info.slug && info.hasVideo) {
+    btn.textContent = "✓ Saved Offline";
+    btn.className = "mini-btn green";
+  }
+  if (document.getElementById("tab-library").classList.contains("active")) renderLibraryGrid();
+};
+
+window.__onMoveKitBatchProgress = function(p) {
+  const box = document.getElementById("dlProgressBox");
+  const txt = document.getElementById("dlProgressText");
+  const fill = document.getElementById("dlProgressFill");
+  cachedTotalBytes = p.totalBytes || cachedTotalBytes;
+
+  if (p.done) {
+    box.classList.remove("active");
+    if (p.cancelled) showToast("Offline download cancelled");
+    else showToast(`Offline pack ready (${p.completed - p.failed}/${p.total} saved)!`);
+    updateCacheUI();
+    renderWorkout();
+    renderLibraryGrid();
+    return;
+  }
+
+  box.classList.add("active");
+  const pct = p.total ? Math.round((p.completed / p.total) * 100) : 0;
+  fill.style.width = pct + "%";
+  txt.textContent = `Caching offline: ${p.completed}/${p.total} (${pct}%) • ${formatBytes(cachedTotalBytes)}`;
+};
+
+function updateCacheUI() {
+  const nCat = movekitCatalog.length;
+  const nVid = cachedVideoSlugs.size;
+  const nPos = cachedPosterSlugs.size;
+  const sizeStr = formatBytes(cachedTotalBytes);
+
+  const sumEl = document.getElementById("libCacheSummary");
+  if (sumEl) {
+    sumEl.textContent = nCat
+      ? `${nCat} exercises indexed • ${nVid} videos & ${nPos} posters offline`
+      : `Catalog not loaded yet — tap Sync when online`;
+  }
+  const pill = document.getElementById("libStoragePill");
+  if (pill) pill.textContent = `Offline: ${nVid} clips (${sizeStr})`;
+  const bInfo = document.getElementById("backupCacheInfo");
+  if (bInfo) bInfo.textContent = `${nCat} exercises indexed • ${nVid} 3D MP4 videos & ${nPos} posters saved locally (${sizeStr}).`;
+}
+
+function syncMoveKitCatalog() {
+  if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.movekitSyncCatalog) {
+    showToast("Syncing 697 MoveKit exercises...");
+    window.webkit.messageHandlers.movekitSyncCatalog.postMessage("sync");
+  } else {
+    showToast("Refreshing catalog...");
+    loadMoveKitCatalog(true);
+  }
+}
+
+function cacheSingleMoveKit(mk, silent = false) {
+  if (!mk) return;
+  if (!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.movekitCacheExercise)) {
+    if (!silent) showToast("Offline caching runs inside the sideloaded iOS app");
+    return;
+  }
+  if (!silent) showToast(`Saving ${mk.name} offline...`);
+  window.webkit.messageHandlers.movekitCacheExercise.postMessage({
+    slug: mk.slug,
+    preview: mk.preview || "",
+    poster: mk.poster || "",
+    includeVideo: true
+  });
+}
+
+function startBatch(items, includeVideos, label) {
+  if (!items.length) { showToast("Load catalog first (tap Sync)"); return; }
+  if (!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.movekitBatchDownload)) {
+    showToast("Batch offline download runs inside the sideloaded iOS app");
+    return;
+  }
+  const box = document.getElementById("dlProgressBox");
+  box.classList.add("active");
+  document.getElementById("dlProgressFill").style.width = "2%";
+  document.getElementById("dlProgressText").textContent = `Starting ${label} (${items.length} items)...`;
+  window.webkit.messageHandlers.movekitBatchDownload.postMessage({
+    items: items.map(m => ({ slug: m.slug, preview: m.preview || "", poster: m.poster || "" })),
+    includeVideos: includeVideos
+  });
+}
+
+function downloadProgramPack() {
+  const unique = {};
+  PROGRAM.forEach(d => d.phases.forEach(p => p.exercises.forEach(ex => {
+    const mk = resolveMoveKitForExercise(ex);
+    if (mk) unique[mk.slug] = mk;
+  })));
+  Object.values(state.customDayExercises || {}).flat().forEach(ex => {
+    const mk = resolveMoveKitForExercise(ex);
+    if (mk) unique[mk.slug] = mk;
+  });
+  const list = Object.values(unique);
+  startBatch(list, true, "Days 1–8 3D Videos");
+}
+
+function downloadAllPostersPack() {
+  startBatch(movekitCatalog, false, "All 697 Posters");
+}
+
+function askDownloadAllVideos() {
+  if (!movekitCatalog.length) { showToast("Tap Sync first to load the 697 exercises"); return; }
+  openConfirmModal(
+    "Download All 697 3D Videos",
+    "This downloads all 697 looping 3D MP4 tutorials + posters onto your device (approx. 350–500 MB) so every search result works 100% offline. Best on Wi-Fi. Continue?",
+    () => startBatch(movekitCatalog, true, "All 697 3D Videos")
+  );
+}
+
+function cancelBatchDownload() {
+  if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.movekitCancelBatch) {
+    window.webkit.messageHandlers.movekitCancelBatch.postMessage("cancel");
+  }
+  document.getElementById("dlProgressBox").classList.remove("active");
+}
+
+function askClearMediaCache() {
+  openConfirmModal(
+    "Clear Offline Video Cache",
+    "Remove downloaded 3D MP4 videos and posters to free up space? Your workout logs and metrics will NOT be deleted.",
+    () => {
+      if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.movekitClearMedia) {
+        window.webkit.messageHandlers.movekitClearMedia.postMessage("clear");
+      }
+      cachedVideoSlugs.clear();
+      cachedPosterSlugs.clear();
+      cachedTotalBytes = 0;
+      updateCacheUI();
+      showToast("Offline video cache cleared");
+    }
+  );
+}
+
+/* LIBRARY TAB LOGIC */
+function populateLibraryFilters() {
+  const muscles = new Set(), equips = new Set(), patterns = new Set();
+  movekitCatalog.forEach(e => {
+    (e.primaryMuscles || []).forEach(m => muscles.add(m));
+    (e.equipment || []).forEach(eq => equips.add(eq));
+    (e.movementPattern || []).forEach(p => patterns.add(p));
+  });
+  const fill = (id, label, set) => {
+    const el = document.getElementById(id);
+    const prev = el.value;
+    el.innerHTML = `<option value="">${label}</option>` + Array.from(set).sort().map(v => `<option value="${escapeAttr(v)}">${v}</option>`).join("");
+    el.value = prev;
+  };
+  fill("libFilterMuscle", "All Muscles", muscles);
+  fill("libFilterEquip", "All Equipment", equips);
+  fill("libFilterPattern", "All Patterns", patterns);
+}
+
+function toggleOfflineOnlyFilter() {
+  libOfflineOnly = !libOfflineOnly;
+  const btn = document.getElementById("offlineFilterBtn");
+  btn.textContent = libOfflineOnly ? "Offline Only: ON ✓" : "Offline Only: Off";
+  btn.className = libOfflineOnly ? "mini-btn green" : "mini-btn";
+  onLibFilterChange();
+}
+
+function resetLibFilters() {
+  document.getElementById("libSearchInput").value = "";
+  document.getElementById("libFilterMuscle").value = "";
+  document.getElementById("libFilterEquip").value = "";
+  document.getElementById("libFilterPattern").value = "";
+  document.getElementById("libFilterDiff").value = "";
+  if (libOfflineOnly) toggleOfflineOnlyFilter();
+  else onLibFilterChange();
+}
+
+function onLibFilterChange() {
+  const q = (document.getElementById("libSearchInput").value || "").trim().toLowerCase();
+  const qTokens = q ? q.split(/\s+/).filter(Boolean) : [];
+  const fMus = document.getElementById("libFilterMuscle").value;
+  const fEq = document.getElementById("libFilterEquip").value;
+  const fPat = document.getElementById("libFilterPattern").value;
+  const fDif = document.getElementById("libFilterDiff").value;
+
+  libFiltered = movekitCatalog.filter(e => {
+    if (fMus && !(e.primaryMuscles || []).includes(fMus)) return false;
+    if (fEq && !(e.equipment || []).includes(fEq)) return false;
+    if (fPat && !(e.movementPattern || []).includes(fPat)) return false;
+    if (fDif && e.difficulty !== fDif) return false;
+    if (libOfflineOnly && !isVideoOffline(e.slug)) return false;
+    if (qTokens.length && !qTokens.every(t => e._search.includes(t))) return false;
+    return true;
+  });
+
+  libVisibleLimit = 48;
+  renderLibraryGrid();
+}
+
+function renderLibraryGrid() {
+  const banner = document.getElementById("rebindBannerWrap");
+  if (pendingRebindExId) {
+    const ex = getAnyExerciseById(pendingRebindExId);
+    banner.innerHTML = `
+      <div class="rebind-banner">
+        <span>Selecting 3D demo for <strong>${ex ? ex.name : pendingRebindExId}</strong> — tap any exercise below.</span>
+        <button class="mini-btn" onclick="cancelRebind()">Cancel</button>
+      </div>
+    `;
+  } else {
+    banner.innerHTML = "";
+  }
+
+  document.getElementById("libResultCount").textContent = `${libFiltered.length} of ${movekitCatalog.length} exercises`;
+  const grid = document.getElementById("libGrid");
+  const loadWrap = document.getElementById("libLoadMoreWrap");
+
+  if (!movekitCatalog.length) {
+    grid.innerHTML = `<div class="panel" style="grid-column:1/-1;text-align:center;"><h3>Catalog Not Loaded Yet</h3><p class="sub">Tap <strong>↻ Sync</strong> above once while online to download all 697 MoveKit exercises permanently onto your device.</p></div>`;
+    loadWrap.innerHTML = "";
+    return;
+  }
+  if (!libFiltered.length) {
+    grid.innerHTML = `<div class="panel" style="grid-column:1/-1;text-align:center;color:var(--muted);">No exercises match your search/filters.</div>`;
+    loadWrap.innerHTML = "";
+    return;
+  }
+
+  const slice = libFiltered.slice(0, libVisibleLimit);
+  grid.innerHTML = slice.map(e => {
+    const pUrl = getPosterURL(e);
+    const offline = isVideoOffline(e.slug);
+    const mus = (e.primaryMuscles || []).slice(0, 2).join(", ");
+    const eq = (e.equipment || []).slice(0, 2).join(", ");
+    return `
+      <div class="lib-card" onclick="openTutorialModal('${escapeAttr(e.slug)}')">
+        <div class="lib-thumb-wrap">
+          ${pUrl ? `<img class="lib-thumb" src="${escapeAttr(pUrl)}" loading="lazy" alt="${escapeAttr(e.name)}" onerror="this.style.display='none'" />` : `<div class="lib-thumb-fallback">3D Preview</div>`}
+          ${offline ? `<span class="lib-offline-pill">Offline ✓</span>` : ''}
+          ${e.difficulty ? `<span class="lib-diff-pill">${e.difficulty}</span>` : ''}
+        </div>
+        <div class="lib-card-body">
+          <div class="lib-card-title">${e.name}</div>
+          <div class="lib-card-meta">${mus || 'Full Body'}${eq ? ' • ' + eq : ''}</div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  if (libFiltered.length > libVisibleLimit) {
+    loadWrap.innerHTML = `<button class="btn-full btn-secondary" style="max-width:260px;" onclick="loadMoreLibrary()">Load More (${libFiltered.length - libVisibleLimit} remaining)</button>`;
+  } else {
+    loadWrap.innerHTML = "";
+  }
+}
+
+function loadMoreLibrary() {
+  libVisibleLimit += 48;
+  renderLibraryGrid();
+}
+
+function startRebindDemo(exId) {
+  pendingRebindExId = exId;
+  const ex = getAnyExerciseById(exId);
+  switchTab("library", document.querySelector('.nav-btn[data-tab="library"]'));
+  if (ex) {
+    document.getElementById("libSearchInput").value = ex.name.split(" ")[0] || "";
+    onLibFilterChange();
+  }
+}
+
+function cancelRebind() {
+  pendingRebindExId = null;
+  renderLibraryGrid();
+}
+
+function openTutorialModal(slug) {
+  const mk = movekitBySlug[slug];
+  if (!mk) return;
+
+  const vUrl = getVideoURL(mk);
+  const pUrl = getPosterURL(mk);
+  const offline = isVideoOffline(mk.slug);
+
+  document.getElementById("tutTitle").textContent = mk.name;
+  document.getElementById("tutSub").textContent = `${(mk.primaryMuscles||[]).join(", ")} • ${(mk.equipment||[]).join(", ") || "Bodyweight"}`;
+
+  const vWrap = document.getElementById("tutVideoWrap");
+  vWrap.innerHTML = `
+    <video class="tut-video" src="${escapeAttr(vUrl)}" poster="${escapeAttr(pUrl)}"
+      autoplay loop muted playsinline webkit-playsinline controls
+      onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src='${escapeAttr(mk.preview || '')}';}">
+    </video>
+  `;
+
+  let actions = `
+    <button id="tutSaveOfflineBtn" data-slug="${escapeAttr(sanitizeSlug(mk.slug))}"
+      class="mini-btn ${offline ? 'green' : 'cyan'}"
+      onclick="cacheSingleMoveKit(movekitBySlug['${escapeAttr(mk.slug)}'])">
+      ${offline ? '✓ Saved Offline' : '⬇ Save Video Offline'}
+    </button>
+    <button class="mini-btn primary" onclick="addMoveKitToCurrentDay('${escapeAttr(mk.slug)}')">
+      + Add to Day 0${state.selectedDay}
+    </button>
+  `;
+  if (pendingRebindExId) {
+    actions += `<button class="mini-btn purple" onclick="confirmRebind('${escapeAttr(mk.slug)}')">🔗 Use as Demo</button>`;
+  }
+  document.getElementById("tutActions").innerHTML = actions;
+
+  document.getElementById("tutMetaGrid").innerHTML = `
+    <div class="tut-meta-box"><div class="k">Primary Muscles</div><div class="v">${(mk.primaryMuscles||[]).join(", ") || "—"}</div></div>
+    <div class="tut-meta-box"><div class="k">Secondary Muscles</div><div class="v">${(mk.secondaryMuscles||[]).join(", ") || "None"}</div></div>
+    <div class="tut-meta-box"><div class="k">Equipment</div><div class="v">${(mk.equipment||[]).join(", ") || "Bodyweight"}${mk.implementsNeeded ? ` (${mk.implementsNeeded})` : ''}</div></div>
+    <div class="tut-meta-box"><div class="k">Pattern &amp; Mechanic</div><div class="v">${(mk.movementPattern||[]).join(", ") || "—"} • ${mk.mechanic || "—"}</div></div>
+    <div class="tut-meta-box"><div class="k">Difficulty &amp; Force</div><div class="v">${mk.difficulty || "—"} • ${mk.forceType || "—"}</div></div>
+    <div class="tut-meta-box"><div class="k">MET &amp; Symmetry</div><div class="v">${mk.met ? mk.met + ' MET' : '—'} • ${mk.isUnilateral ? 'Unilateral' : 'Bilateral'}</div></div>
+  `;
+
+  document.getElementById("tutAliases").innerHTML = (mk.aliases && mk.aliases.length)
+    ? `<strong>Also known as:</strong> ${mk.aliases.join(" • ")}`
+    : "";
+
+  document.getElementById("tutorialModal").classList.add("open");
+
+  // Auto-cache on view if enabled
+  if (state.settings.autoCacheVideo && !offline && window.__IS_NATIVE_IOS__) {
+    cacheSingleMoveKit(mk, true);
+  }
+}
+
+function closeTutorialModal() {
+  document.getElementById("tutorialModal").classList.remove("open");
+  document.getElementById("tutVideoWrap").innerHTML = "";
+}
+
+function confirmRebind(slug) {
+  if (!pendingRebindExId) return;
+  state.customMoveKitMap[pendingRebindExId] = slug;
+  const exId = pendingRebindExId;
+  pendingRebindExId = null;
+  persistState();
+  closeTutorialModal();
+  switchTab("workout", document.querySelector('.nav-btn[data-tab="workout"]'));
+  uiInlineDemo[exId] = true;
+  renderWorkout();
+  showToast("Updated 3D demo video!");
+}
+
+function addMoveKitToCurrentDay(slug) {
+  const mk = movekitBySlug[slug];
+  if (!mk) return;
+  const dayKey = String(state.selectedDay);
+  if (!state.customDayExercises[dayKey]) state.customDayExercises[dayKey] = [];
+  const newId = `c_d${dayKey}_${Date.now()}`;
+  state.customDayExercises[dayKey].push({
+    id: newId,
+    name: mk.name,
+    sets: "3 Sets × 12 Reps",
+    unit: "Reps",
+    defaultSets: ["12","12","12"],
+    mkSlug: mk.slug,
+    cue: `${(mk.primaryMuscles||[]).join(", ")} • ${(mk.equipment||[]).join(", ") || "Bodyweight"} (${mk.difficulty || "custom"})`
+  });
+  persistState();
+  closeTutorialModal();
+  switchTab("workout", document.querySelector('.nav-btn[data-tab="workout"]'));
+  renderWorkout();
+  showToast(`Added ${mk.name} to Day 0${state.selectedDay}!`);
+}
+
+function removeCustomExercise(dayNum, exId) {
+  const dayKey = String(dayNum);
+  if (!state.customDayExercises[dayKey]) return;
+  state.customDayExercises[dayKey] = state.customDayExercises[dayKey].filter(e => e.id !== exId);
+  delete state.checks[exId];
+  delete state.setLogs[exId];
+  persistState();
+  renderWorkout();
+  showToast("Removed custom exercise");
+}
+
+function getAllDayExercises(dayNum) {
+  const dayObj = PROGRAM.find(d => d.day === dayNum) || PROGRAM[0];
+  const base = dayObj.phases.flatMap(p => p.exercises);
+  const custom = (state.customDayExercises && state.customDayExercises[String(dayNum)]) || [];
+  return [...base, ...custom];
+}
+
+function getAnyExerciseById(exId) {
+  if (EXERCISE_LOOKUP[exId]) return EXERCISE_LOOKUP[exId];
+  for (const list of Object.values(state.customDayExercises || {})) {
+    const f = list.find(e => e.id === exId);
+    if (f) return f;
+  }
+  return null;
 }
 
 /* MATH HELPERS */
 function calc1RM(weight, reps) {
-  const w = parseFloat(weight);
-  const r = parseFloat(reps);
+  const w = parseFloat(weight), r = parseFloat(reps);
   if (!w || w <= 0 || !r || r <= 0) return 0;
   if (r === 1) return Math.round(w * 10) / 10;
   return Math.round(w * (1 + r / 30) * 10) / 10;
@@ -1467,8 +2338,7 @@ function getExerciseSets(ex) {
 function computeExerciseMetrics(sets) {
   let volume = 0, maxWeight = 0, best1rm = 0, totalReps = 0, doneSets = 0;
   sets.forEach(s => {
-    const w = parseFloat(s.weight) || 0;
-    const r = parseFloat(s.reps) || 0;
+    const w = parseFloat(s.weight) || 0, r = parseFloat(s.reps) || 0;
     if (s.done) doneSets += 1;
     if (r > 0) totalReps += r;
     if (w > 0 && r > 0) {
@@ -1482,10 +2352,35 @@ function computeExerciseMetrics(sets) {
     volume: Math.round(volume),
     maxWeight: Math.round(maxWeight * 10) / 10,
     best1rm: Math.round(best1rm * 10) / 10,
-    totalReps,
-    doneSets,
-    totalSets: sets.length
+    totalReps, doneSets, totalSets: sets.length
   };
+}
+
+function getLatestBodyweightKg() {
+  const w = state.metrics.find(m => m.weight != null);
+  return w ? w.weight : 75;
+}
+
+function estimateSessionCalories(allEx) {
+  const bw = getLatestBodyweightKg();
+  let kcal = 0;
+  allEx.forEach(ex => {
+    const sets = getExerciseSets(ex);
+    const done = sets.filter(s => s.done).length;
+    if (!done) return;
+    const mk = resolveMoveKitForExercise(ex);
+    const met = (mk && mk.met) ? mk.met : (ex.unit === "Mins" ? 4.5 : 5.5);
+    let mins = 0;
+    if (ex.unit === "Mins") {
+      mins = sets.filter(s => s.done).reduce((sum, s) => sum + (parseFloat(s.reps) || parseFloat(s.target) || 15), 0);
+    } else if (ex.unit === "Sec") {
+      mins = sets.filter(s => s.done).reduce((sum, s) => sum + ((parseFloat(s.reps) || 60) / 60), 0) * 1.4;
+    } else {
+      mins = done * 1.6;
+    }
+    kcal += met * bw * (mins / 60);
+  });
+  return Math.round(kcal);
 }
 
 function getAllTimePRs() {
@@ -1515,14 +2410,16 @@ function switchTab(tab, btn) {
   document.getElementById("tab-" + tab).classList.add("active");
   document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
   if (btn) btn.classList.add("active");
+  if (tab === "library") renderLibraryGrid();
   if (tab === "metrics") renderMetrics();
   if (tab === "logs") renderLogs();
-  if (tab === "backup") syncSettingsUI();
+  if (tab === "backup") { syncSettingsUI(); updateCacheUI(); }
 }
 
 function syncSettingsUI() {
   document.getElementById("settingAutoTimer").value = String(state.settings.autoTimerSec || 0);
   document.getElementById("settingShowCharts").value = state.settings.showCharts ? "1" : "0";
+  document.getElementById("settingAutoCache").value = state.settings.autoCacheVideo ? "1" : "0";
 }
 
 function updateSetting(key, val) {
@@ -1536,10 +2433,7 @@ function updateSetting(key, val) {
 function stepCycle(delta) {
   let d = state.cycleDay + delta;
   if (d > 12) { state.cycle += 1; d = 1; }
-  if (d < 1) {
-    if (state.cycle > 1) { state.cycle -= 1; d = 12; }
-    else { d = 1; }
-  }
+  if (d < 1) { if (state.cycle > 1) { state.cycle -= 1; d = 12; } else { d = 1; } }
   state.cycleDay = d;
   if (d >= 1 && d <= 8) state.selectedDay = d;
   persistState();
@@ -1562,7 +2456,7 @@ function renderCycleHeader() {
 function renderDaySelector() {
   const wrap = document.getElementById("daySelector");
   wrap.innerHTML = PROGRAM.map(d => {
-    const allEx = d.phases.flatMap(p => p.exercises);
+    const allEx = getAllDayExercises(d.day);
     const doneCount = allEx.filter(e => state.checks[e.id]).length;
     const isDone = doneCount === allEx.length && allEx.length > 0;
     return `
@@ -1575,16 +2469,23 @@ function renderDaySelector() {
 }
 
 /* WORKOUT RENDER */
-function toggleChartCard() {
-  uiChartOpen = !uiChartOpen;
+function toggleChartCard() { uiChartOpen = !uiChartOpen; renderWorkout(); }
+function toggleExExpand(exId) { uiCollapsed[exId] = !uiCollapsed[exId]; renderWorkout(); }
+
+function toggleInlineDemo(exId) {
+  uiInlineDemo[exId] = !uiInlineDemo[exId];
   renderWorkout();
+  if (uiInlineDemo[exId] && state.settings.autoCacheVideo && window.__IS_NATIVE_IOS__) {
+    const ex = getAnyExerciseById(exId);
+    const mk = ex ? resolveMoveKitForExercise(ex) : null;
+    if (mk && !isVideoOffline(mk.slug)) cacheSingleMoveKit(mk, true);
+  }
 }
 
 function openLightbox(src, title) {
   document.getElementById("lightboxTitle").textContent = title;
   const img = document.getElementById("lightboxImg");
-  img.src = src;
-  img.style.width = "100%";
+  img.src = src; img.style.width = "100%";
   document.getElementById("chartLightbox").classList.add("open");
 }
 function setLightboxZoom(pct) {
@@ -1592,32 +2493,136 @@ function setLightboxZoom(pct) {
   img.style.maxWidth = pct > 100 ? "none" : "100%";
   img.style.width = pct + "%";
 }
-function closeLightbox() {
-  document.getElementById("chartLightbox").classList.remove("open");
-}
+function closeLightbox() { document.getElementById("chartLightbox").classList.remove("open"); }
 
-function toggleExExpand(exId) {
-  uiCollapsed[exId] = !uiCollapsed[exId];
-  renderWorkout();
+function renderExerciseCard(ex, phaseType, prs, isCustom, dayNum) {
+  const sets = getExerciseSets(ex);
+  const m = computeExerciseMetrics(sets);
+  const checked = !!state.checks[ex.id];
+  const last = state.lastSession[ex.id];
+  const pr = prs[ex.id];
+  const mk = resolveMoveKitForExercise(ex);
+  const showDemo = !!uiInlineDemo[ex.id];
+
+  const isCollapsed = (ex.id in uiCollapsed) ? uiCollapsed[ex.id] : (phaseType !== "main" && phaseType !== "bonus");
+
+  let badges = `<span class="badge ${m.doneSets===m.totalSets && m.totalSets>0 ? 'green' : ''}">Sets ${m.doneSets}/${m.totalSets}</span>`;
+  if (mk) {
+    const offline = isVideoOffline(mk.slug);
+    badges += `<button class="mini-btn ${showDemo ? 'primary' : 'cyan'}" style="padding:2px 8px;font-size:10.5px;" onclick="toggleInlineDemo('${ex.id}')">${showDemo ? '▼ Hide 3D' : '▶ 3D Demo'}${offline ? ' ✓' : ''}</button>`;
+  } else if (movekitCatalog.length) {
+    badges += `<button class="mini-btn" style="padding:2px 8px;font-size:10.5px;" onclick="startRebindDemo('${ex.id}')">+ Link 3D Demo</button>`;
+  }
+  if (m.volume > 0) {
+    let deltaStr = "";
+    if (last && last.volume > 0) {
+      const diff = m.volume - last.volume;
+      if (diff > 0) deltaStr = ` (+${diff} ↑)`;
+      else if (diff < 0) deltaStr = ` (${diff} ↓)`;
+    }
+    badges += `<span class="badge cyan">Vol ${m.volume.toLocaleString()} kg${deltaStr}</span>`;
+  }
+  if (m.best1rm > 0) badges += `<span class="badge purple">1RM ${m.best1rm} kg</span>`;
+  if (pr && ((m.best1rm > pr.best1rm && m.best1rm > 0) || (m.maxWeight > pr.maxWeight && m.maxWeight > 0))) {
+    badges += `<span class="badge gold">🏆 PR</span>`;
+  }
+
+  let inlineDemoHtml = "";
+  if (showDemo && mk) {
+    const vUrl = getVideoURL(mk);
+    const pUrl = getPosterURL(mk);
+    const offline = isVideoOffline(mk.slug);
+    inlineDemoHtml = `
+      <div class="inline-demo-box">
+        <div class="inline-demo-head">
+          <span><strong>${mk.name}</strong> ${offline ? '<span style="color:#6ee7b7;">• Offline ✓</span>' : ''}</span>
+          <div style="display:flex;gap:5px;">
+            ${!offline ? `<button class="mini-btn cyan" style="padding:3px 7px;font-size:10.5px;" onclick="cacheSingleMoveKit(movekitBySlug['${escapeAttr(mk.slug)}'])">⬇ Save</button>` : ''}
+            <button class="mini-btn" style="padding:3px 7px;font-size:10.5px;" onclick="openTutorialModal('${escapeAttr(mk.slug)}')">Details</button>
+            <button class="mini-btn purple" style="padding:3px 7px;font-size:10.5px;" onclick="startRebindDemo('${ex.id}')">Swap</button>
+          </div>
+        </div>
+        <video class="inline-demo-video" src="${escapeAttr(vUrl)}" poster="${escapeAttr(pUrl)}"
+          autoplay loop muted playsinline webkit-playsinline controls
+          onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src='${escapeAttr(mk.preview || '')}';}">
+        </video>
+        <div class="inline-demo-meta">
+          <span>${(mk.primaryMuscles||[]).join(", ")} • ${(mk.equipment||[]).join(", ") || "Bodyweight"}</span>
+          <span>${mk.met ? mk.met + ' MET' : ''} • ${mk.difficulty || ''}</span>
+        </div>
+      </div>
+    `;
+  }
+
+  const unitLabel = ex.unit || "Reps";
+  const rowsHtml = sets.map((s, idx) => {
+    const prevSet = last && last.sets && last.sets[idx] ? last.sets[idx] : null;
+    const prevTxt = prevSet && (prevSet.weight || prevSet.reps)
+      ? `${prevSet.weight ? prevSet.weight + '×' : ''}${prevSet.reps || ''}`
+      : "—";
+    const rpeOpts = ["","6","7","8","9","10"].map(v => `<option value="${v}" ${String(s.rpe||"")===v?'selected':''}>${v||'—'}</option>`).join("");
+    return `
+      <div class="set-row ${s.done ? 'set-done' : ''}">
+        <div class="set-num">${idx + 1}</div>
+        <div class="set-prev">${prevTxt}</div>
+        <input type="text" inputmode="decimal" placeholder="${unitLabel==='Reps'?'kg':'—'}" value="${escapeAttr(s.weight)}" oninput="updateSetField('${ex.id}',${idx},'weight',this.value)" />
+        <input type="text" inputmode="decimal" placeholder="${escapeAttr(s.target || unitLabel)}" value="${escapeAttr(s.reps)}" oninput="updateSetField('${ex.id}',${idx},'reps',this.value)" />
+        <select onchange="updateSetField('${ex.id}',${idx},'rpe',this.value)">${rpeOpts}</select>
+        <button class="set-check-btn" onclick="toggleSetDone('${ex.id}',${idx})" aria-label="Complete set">✓</button>
+        <button class="set-del-btn" onclick="removeSetRow('${ex.id}',${idx})" aria-label="Remove set">×</button>
+      </div>
+    `;
+  }).join("");
+
+  return `
+    <div class="ex-card ${checked ? 'checked' : ''}">
+      <div class="ex-top">
+        <button class="ex-check" onclick="toggleExerciseAll('${ex.id}')" aria-label="Toggle exercise">${checked ? '✓' : ''}</button>
+        <div class="ex-body">
+          <div class="ex-title-row">
+            <span class="ex-name" onclick="toggleExExpand('${ex.id}')">${ex.name} ${isCollapsed ? '▾' : '▴'}</span>
+            <div style="display:flex;gap:5px;align-items:center;">
+              <span class="ex-prescription">${ex.sets}</span>
+              ${isCustom ? `<button class="del-btn" onclick="removeCustomExercise(${dayNum},'${ex.id}')">×</button>` : ''}
+            </div>
+          </div>
+          <div class="ex-cue">${ex.cue}</div>
+          <div class="ex-badges">${badges}</div>
+        </div>
+      </div>
+      ${inlineDemoHtml}
+      <div class="sets-panel ${isCollapsed ? 'collapsed' : ''}">
+        <div class="set-grid-head">
+          <div>Set</div><div>Prev</div><div>kg</div><div>${unitLabel}</div><div>RPE</div><div>✓</div><div></div>
+        </div>
+        ${rowsHtml}
+        <div class="ex-actions-row">
+          <button class="mini-btn" onclick="addSetRow('${ex.id}')">+ Add Set</button>
+          ${last && last.sets && last.sets.length ? `<button class="mini-btn cyan" onclick="copyLastSets('${ex.id}')">↻ Fill Last</button>` : ''}
+          <button class="mini-btn gold" onclick="quickRest(60)">⏱ 60s Rest</button>
+        </div>
+        <input class="ex-note-input" type="text" placeholder="Exercise notes (grip, tempo, seat pin, pump...)" value="${escapeAttr(state.exNotes[ex.id] || '')}" oninput="updateExNote('${ex.id}',this.value)" />
+      </div>
+    </div>
+  `;
 }
 
 function renderWorkout() {
   renderCycleHeader();
   renderDaySelector();
   const dayObj = PROGRAM.find(d => d.day === state.selectedDay) || PROGRAM[0];
-  const allEx = dayObj.phases.flatMap(p => p.exercises);
+  const allEx = getAllDayExercises(dayObj.day);
   const prs = getAllTimePRs();
 
-  let totalSetsAll = 0, doneSetsAll = 0, totalVolDay = 0, doneExCount = 0;
+  let totalSetsAll = 0, doneSetsAll = 0, totalVolDay = 0;
   allEx.forEach(ex => {
-    const sets = getExerciseSets(ex);
-    const m = computeExerciseMetrics(sets);
+    const m = computeExerciseMetrics(getExerciseSets(ex));
     totalSetsAll += m.totalSets;
     doneSetsAll += m.doneSets;
     totalVolDay += m.volume;
-    if (state.checks[ex.id]) doneExCount += 1;
   });
 
+  const estKcal = estimateSessionCalories(allEx);
   const pct = totalSetsAll ? Math.round((doneSetsAll / totalSetsAll) * 100) : 0;
 
   let html = `
@@ -1627,8 +2632,8 @@ function renderWorkout() {
       <p>${dayObj.focus}</p>
       <div class="session-kpi-strip">
         <div class="session-kpi"><div class="v">${doneSetsAll}/${totalSetsAll}</div><div class="l">Sets Done</div></div>
-        <div class="session-kpi"><div class="v">${totalVolDay.toLocaleString()} kg</div><div class="l">Session Volume</div></div>
-        <div class="session-kpi"><div class="v">${doneExCount}/${allEx.length}</div><div class="l">Exercises</div></div>
+        <div class="session-kpi"><div class="v">${totalVolDay.toLocaleString()} kg</div><div class="l">Volume</div></div>
+        <div class="session-kpi"><div class="v">~${estKcal} kcal</div><div class="l">Est. Burn (MET)</div></div>
       </div>
       <div class="progress-wrap">
         <div class="progress-meta"><span>Set Completion</span><strong>${pct}%</strong></div>
@@ -1638,7 +2643,7 @@ function renderWorkout() {
 
     <div class="chart-demo-card">
       <div class="chart-demo-head">
-        <strong>3D Exercise Chart — Day 0${dayObj.day}</strong>
+        <strong>Day 0${dayObj.day} Visual Overview Chart</strong>
         <div style="display:flex; gap:6px;">
           <button class="mini-btn cyan" onclick="openLightbox('${dayObj.chart}','Day 0${dayObj.day}: ${escapeAttr(dayObj.title)}')">Zoom</button>
           <button class="mini-btn" onclick="toggleChartCard()">${uiChartOpen ? 'Hide' : 'Show'}</button>
@@ -1646,7 +2651,7 @@ function renderWorkout() {
       </div>
       <div class="chart-demo-body ${uiChartOpen ? '' : 'hidden'}">
         <img class="chart-demo-img" src="${dayObj.chart}" alt="Day 0${dayObj.day} 3D Exercise Demonstrations" onclick="openLightbox('${dayObj.chart}','Day 0${dayObj.day}: ${escapeAttr(dayObj.title)}')" />
-        <div class="chart-hint">Tap image to zoom fullscreen</div>
+        <div class="chart-hint">Tap overview chart to zoom • Tap <strong>▶ 3D Demo</strong> on any exercise for MoveKit looping video</div>
       </div>
     </div>
   `;
@@ -1654,88 +2659,22 @@ function renderWorkout() {
   dayObj.phases.forEach(phase => {
     html += `<div class="phase-header phase-${phase.type}"><span>${phase.label}</span><span>${phase.exercises.length} item${phase.exercises.length>1?'s':''}</span></div>`;
     phase.exercises.forEach(ex => {
-      const sets = getExerciseSets(ex);
-      const m = computeExerciseMetrics(sets);
-      const checked = !!state.checks[ex.id];
-      const last = state.lastSession[ex.id];
-      const pr = prs[ex.id];
-
-      // Default collapse warmup/cooldown unless user toggled
-      const isCollapsed = (ex.id in uiCollapsed) ? uiCollapsed[ex.id] : (phase.type !== "main");
-
-      // Badges
-      let badges = `<span class="badge ${m.doneSets===m.totalSets && m.totalSets>0 ? 'green' : ''}">Sets ${m.doneSets}/${m.totalSets}</span>`;
-      if (m.volume > 0) {
-        let deltaStr = "";
-        if (last && last.volume > 0) {
-          const diff = m.volume - last.volume;
-          if (diff > 0) deltaStr = ` (+${diff} ↑)`;
-          else if (diff < 0) deltaStr = ` (${diff} ↓)`;
-        }
-        badges += `<span class="badge cyan">Vol ${m.volume.toLocaleString()} kg${deltaStr}</span>`;
-      }
-      if (m.best1rm > 0) {
-        badges += `<span class="badge purple">Est 1RM ${m.best1rm} kg</span>`;
-      }
-      if (pr && ((m.best1rm > pr.best1rm && m.best1rm > 0) || (m.maxWeight > pr.maxWeight && m.maxWeight > 0))) {
-        badges += `<span class="badge gold">🏆 NEW PR</span>`;
-      }
-
-      const unitLabel = ex.unit || "Reps";
-      const rowsHtml = sets.map((s, idx) => {
-        const prevSet = last && last.sets && last.sets[idx] ? last.sets[idx] : null;
-        const prevTxt = prevSet && (prevSet.weight || prevSet.reps)
-          ? `${prevSet.weight ? prevSet.weight + '×' : ''}${prevSet.reps || ''}`
-          : "—";
-        const rpeOpts = ["","6","7","8","9","10"].map(v => `<option value="${v}" ${String(s.rpe||"")===v?'selected':''}>${v||'—'}</option>`).join("");
-        return `
-          <div class="set-row ${s.done ? 'set-done' : ''}">
-            <div class="set-num">${idx + 1}</div>
-            <div class="set-prev">${prevTxt}</div>
-            <input type="text" inputmode="decimal" placeholder="${unitLabel==='Reps'?'kg':'—'}" value="${escapeAttr(s.weight)}" oninput="updateSetField('${ex.id}',${idx},'weight',this.value)" />
-            <input type="text" inputmode="decimal" placeholder="${escapeAttr(s.target || unitLabel)}" value="${escapeAttr(s.reps)}" oninput="updateSetField('${ex.id}',${idx},'reps',this.value)" />
-            <select onchange="updateSetField('${ex.id}',${idx},'rpe',this.value)">${rpeOpts}</select>
-            <button class="set-check-btn" onclick="toggleSetDone('${ex.id}',${idx})" aria-label="Complete set">✓</button>
-            <button class="set-del-btn" onclick="removeSetRow('${ex.id}',${idx})" aria-label="Remove set">×</button>
-          </div>
-        `;
-      }).join("");
-
-      html += `
-        <div class="ex-card ${checked ? 'checked' : ''}">
-          <div class="ex-top">
-            <button class="ex-check" onclick="toggleExerciseAll('${ex.id}')" aria-label="Toggle exercise">${checked ? '✓' : ''}</button>
-            <div class="ex-body">
-              <div class="ex-title-row">
-                <span class="ex-name" onclick="toggleExExpand('${ex.id}')">${ex.name} ${isCollapsed ? '▾' : '▴'}</span>
-                <span class="ex-prescription">${ex.sets}</span>
-              </div>
-              <div class="ex-cue">${ex.cue}</div>
-              <div class="ex-badges">${badges}</div>
-            </div>
-          </div>
-
-          <div class="sets-panel ${isCollapsed ? 'collapsed' : ''}">
-            <div class="set-grid-head">
-              <div>Set</div><div>Prev</div><div>kg</div><div>${unitLabel}</div><div>RPE</div><div>✓</div><div></div>
-            </div>
-            ${rowsHtml}
-            <div class="ex-actions-row">
-              <button class="mini-btn" onclick="addSetRow('${ex.id}')">+ Add Set</button>
-              ${last && last.sets && last.sets.length ? `<button class="mini-btn cyan" onclick="copyLastSets('${ex.id}')">↻ Fill Last</button>` : ''}
-              <button class="mini-btn gold" onclick="quickRest(60)">⏱ 60s Rest</button>
-            </div>
-            <input class="ex-note-input" type="text" placeholder="Exercise notes (grip, tempo, seat pin, pump...)" value="${escapeAttr(state.exNotes[ex.id] || '')}" oninput="updateExNote('${ex.id}',this.value)" />
-          </div>
-        </div>
-      `;
+      html += renderExerciseCard(ex, phase.type, prs, false, dayObj.day);
     });
   });
+
+  const customList = (state.customDayExercises && state.customDayExercises[String(dayObj.day)]) || [];
+  if (customList.length) {
+    html += `<div class="phase-header phase-bonus"><span>Added From MoveKit Library</span><span>${customList.length} item${customList.length>1?'s':''}</span></div>`;
+    customList.forEach(ex => {
+      html += renderExerciseCard(ex, "bonus", prs, true, dayObj.day);
+    });
+  }
 
   html += `
     <div class="complete-bar">
       <button class="btn-full btn-primary" onclick="completeSession(${dayObj.day})">✓ Complete &amp; Log Day ${dayObj.day}</button>
-      <button class="btn-full btn-secondary" onclick="clearDayChecks(${dayObj.day})">Reset Day Sets</button>
+      <button class="btn-full btn-secondary" onclick="switchTab('library', document.querySelector('.nav-btn[data-tab=library]'))">+ Add Exercise From Library</button>
     </div>
   `;
 
@@ -1747,24 +2686,21 @@ function escapeAttr(str) {
 }
 
 function updateSetField(exId, idx, field, value) {
-  const ex = EXERCISE_LOOKUP[exId];
+  const ex = getAnyExerciseById(exId);
+  if (!ex) return;
   const sets = getExerciseSets(ex);
   if (sets[idx]) sets[idx][field] = value;
   persistState();
-  // Lightweight live update of top badges only when typing? Full re-render would drop input focus!
-  // So we persist silently and update KPIs on check/blur.
 }
 
 function toggleSetDone(exId, idx) {
-  const ex = EXERCISE_LOOKUP[exId];
+  const ex = getAnyExerciseById(exId);
+  if (!ex) return;
   const sets = getExerciseSets(ex);
   if (!sets[idx]) return;
   const nowDone = !sets[idx].done;
   sets[idx].done = nowDone;
-  // Auto-fill target reps if user left reps blank and checked set
-  if (nowDone && !sets[idx].reps && sets[idx].target) {
-    sets[idx].reps = sets[idx].target;
-  }
+  if (nowDone && !sets[idx].reps && sets[idx].target) sets[idx].reps = sets[idx].target;
   state.checks[exId] = sets.every(s => s.done);
   persistState();
   renderWorkout();
@@ -1775,7 +2711,8 @@ function toggleSetDone(exId, idx) {
 }
 
 function toggleExerciseAll(exId) {
-  const ex = EXERCISE_LOOKUP[exId];
+  const ex = getAnyExerciseById(exId);
+  if (!ex) return;
   const sets = getExerciseSets(ex);
   const newVal = !state.checks[exId];
   state.checks[exId] = newVal;
@@ -1788,7 +2725,8 @@ function toggleExerciseAll(exId) {
 }
 
 function addSetRow(exId) {
-  const ex = EXERCISE_LOOKUP[exId];
+  const ex = getAnyExerciseById(exId);
+  if (!ex) return;
   const sets = getExerciseSets(ex);
   const prev = sets[sets.length - 1] || { weight: "", reps: "", target: "" };
   sets.push({ weight: prev.weight || "", reps: "", rpe: "", done: false, target: prev.target || "" });
@@ -1798,7 +2736,8 @@ function addSetRow(exId) {
 }
 
 function removeSetRow(exId, idx) {
-  const ex = EXERCISE_LOOKUP[exId];
+  const ex = getAnyExerciseById(exId);
+  if (!ex) return;
   const sets = getExerciseSets(ex);
   if (sets.length <= 1) { showToast("Keep at least 1 set"); return; }
   sets.splice(idx, 1);
@@ -1809,13 +2748,10 @@ function removeSetRow(exId, idx) {
 
 function copyLastSets(exId) {
   const last = state.lastSession[exId];
-  const ex = EXERCISE_LOOKUP[exId];
-  if (!last || !last.sets || !last.sets.length) return;
+  const ex = getAnyExerciseById(exId);
+  if (!last || !last.sets || !last.sets.length || !ex) return;
   state.setLogs[exId] = last.sets.map((s, i) => ({
-    weight: s.weight || "",
-    reps: s.reps || "",
-    rpe: s.rpe || "",
-    done: false,
+    weight: s.weight || "", reps: s.reps || "", rpe: s.rpe || "", done: false,
     target: (ex.defaultSets && ex.defaultSets[i]) || s.reps || ""
   }));
   state.checks[exId] = false;
@@ -1824,18 +2760,12 @@ function copyLastSets(exId) {
   showToast("Loaded previous session sets!");
 }
 
-function updateExNote(exId, val) {
-  state.exNotes[exId] = val;
-  persistState();
-}
+function updateExNote(exId, val) { state.exNotes[exId] = val; persistState(); }
 
 function clearDayChecks(dayNum) {
-  const dayObj = PROGRAM.find(d => d.day === dayNum);
-  if (!dayObj) return;
-  dayObj.phases.flatMap(p => p.exercises).forEach(ex => {
+  getAllDayExercises(dayNum).forEach(ex => {
     delete state.checks[ex.id];
-    const sets = getExerciseSets(ex);
-    sets.forEach(s => { s.done = false; });
+    getExerciseSets(ex).forEach(s => { s.done = false; });
   });
   persistState();
   renderWorkout();
@@ -1847,62 +2777,41 @@ function completeSession(dayNum) {
   const dayObj = PROGRAM.find(d => d.day === dayNum);
   if (!dayObj) return;
   const today = new Date().toISOString().slice(0, 10);
-  const allEx = dayObj.phases.flatMap(p => p.exercises);
+  const allEx = getAllDayExercises(dayNum);
   let totalVolume = 0, setsDone = 0, setsTotal = 0;
+  const estKcal = estimateSessionCalories(allEx);
   const loggedExercises = [];
 
   allEx.forEach(ex => {
     const sets = getExerciseSets(ex).map(s => ({
-      weight: s.weight || "",
-      reps: s.reps || "",
-      rpe: s.rpe || "",
-      done: !!s.done
+      weight: s.weight || "", reps: s.reps || "", rpe: s.rpe || "", done: !!s.done
     }));
     const m = computeExerciseMetrics(sets);
-    totalVolume += m.volume;
-    setsDone += m.doneSets;
-    setsTotal += m.totalSets;
+    totalVolume += m.volume; setsDone += m.doneSets; setsTotal += m.totalSets;
 
     if (m.doneSets > 0 || m.volume > 0 || m.totalReps > 0) {
       state.lastSession[ex.id] = {
-        date: today,
-        volume: m.volume,
-        maxWeight: m.maxWeight,
-        best1rm: m.best1rm,
-        sets: sets
+        date: today, volume: m.volume, maxWeight: m.maxWeight, best1rm: m.best1rm, sets
       };
     }
 
     loggedExercises.push({
-      id: ex.id,
-      name: ex.name,
-      note: state.exNotes[ex.id] || "",
-      volume: m.volume,
-      maxWeight: m.maxWeight,
-      best1rm: m.best1rm,
-      sets: sets
+      id: ex.id, name: ex.name, note: state.exNotes[ex.id] || "",
+      volume: m.volume, maxWeight: m.maxWeight, best1rm: m.best1rm, sets
     });
 
-    // Uncheck sets for next cycle while preserving logged weights as ready-to-edit templates
     delete state.checks[ex.id];
     state.setLogs[ex.id].forEach(s => { s.done = false; });
   });
 
   state.logs.unshift({
-    id: Date.now(),
-    date: today,
-    cycle: state.cycle,
-    day: dayNum,
-    title: dayObj.title,
-    totalVolume: Math.round(totalVolume),
-    setsDone,
-    setsTotal,
-    exercises: loggedExercises
+    id: Date.now(), date: today, cycle: state.cycle, day: dayNum, title: dayObj.title,
+    totalVolume: Math.round(totalVolume), estKcal, setsDone, setsTotal, exercises: loggedExercises
   });
 
   persistState();
   renderWorkout();
-  showToast(`Day ${dayNum} logged (${Math.round(totalVolume).toLocaleString()} kg vol)!`);
+  showToast(`Day ${dayNum} logged (${Math.round(totalVolume).toLocaleString()} kg • ~${estKcal} kcal)!`);
 }
 
 /* SVG CHART HELPER */
@@ -1914,8 +2823,7 @@ function buildLineSVG(points, color, unit) {
   const vals = points.map(p => p.val);
   const minRaw = Math.min(...vals), maxRaw = Math.max(...vals);
   const span = (maxRaw - minRaw) || 1;
-  const minV = minRaw - span * 0.15;
-  const maxV = maxRaw + span * 0.15;
+  const minV = minRaw - span * 0.15, maxV = maxRaw + span * 0.15;
 
   const coords = points.map((p, i) => {
     const x = padX + (i / (points.length - 1)) * (W - padX * 2);
@@ -1965,10 +2873,7 @@ function computeDerived(m) {
   return { lbm, fatMass, vtaper, cwRatio };
 }
 
-function setMetricChart(key) {
-  activeMetricChart = key;
-  renderMetrics();
-}
+function setMetricChart(key) { activeMetricChart = key; renderMetrics(); }
 
 function saveMetric() {
   const date = document.getElementById("m-date").value || new Date().toISOString().slice(0, 10);
@@ -1990,11 +2895,7 @@ function saveMetric() {
   showToast("Body measurement saved!");
 }
 
-function deleteMetric(id) {
-  state.metrics = state.metrics.filter(m => m.id !== id);
-  persistState();
-  renderMetrics();
-}
+function deleteMetric(id) { state.metrics = state.metrics.filter(m => m.id !== id); persistState(); renderMetrics(); }
 
 function saveHabit() {
   const date = document.getElementById("h-date").value || new Date().toISOString().slice(0, 10);
@@ -2008,7 +2909,6 @@ function saveHabit() {
   });
   if (!hasAny) { showToast("Enter at least one daily habit"); return; }
 
-  // Replace existing entry for the same date if present
   state.habits = state.habits.filter(h => h.date !== date);
   state.habits.unshift(rec);
   state.habits.sort((a, b) => b.date.localeCompare(a.date));
@@ -2018,11 +2918,7 @@ function saveHabit() {
   showToast("Daily check-in saved!");
 }
 
-function deleteHabit(id) {
-  state.habits = state.habits.filter(h => h.id !== id);
-  persistState();
-  renderMetrics();
-}
+function deleteHabit(id) { state.habits = state.habits.filter(h => h.id !== id); persistState(); renderMetrics(); }
 
 function renderMetrics() {
   const today = new Date().toISOString().slice(0, 10);
@@ -2034,20 +2930,11 @@ function renderMetrics() {
   const deltaW = weights.length >= 2 ? ((weights[0].weight - weights[weights.length - 1].weight) >= 0 ? "+" : "") + (weights[0].weight - weights[weights.length - 1].weight).toFixed(1) + " kg" : "Start logging";
 
   let latestLBM = "—", latestFat = "Log weight + BF%";
-  for (const m of state.metrics) {
-    const d = computeDerived(m);
-    if (d.lbm != null) { latestLBM = d.lbm + " kg"; latestFat = `Fat: ${d.fatMass} kg (${m.bf}%)`; break; }
-  }
+  for (const m of state.metrics) { const d = computeDerived(m); if (d.lbm != null) { latestLBM = d.lbm + " kg"; latestFat = `Fat: ${d.fatMass} kg (${m.bf}%)`; break; } }
   let latestVT = "—", vtSub = "Target ~1.62";
-  for (const m of state.metrics) {
-    const d = computeDerived(m);
-    if (d.vtaper != null) { latestVT = d.vtaper.toFixed(2); vtSub = d.vtaper >= 1.6 ? "Golden Ratio ✓" : "Target ~1.62"; break; }
-  }
+  for (const m of state.metrics) { const d = computeDerived(m); if (d.vtaper != null) { latestVT = d.vtaper.toFixed(2); vtSub = d.vtaper >= 1.6 ? "Golden Ratio ✓" : "Target ~1.62"; break; } }
   let latestCW = "—", cwSub = "Target ~1.40+";
-  for (const m of state.metrics) {
-    const d = computeDerived(m);
-    if (d.cwRatio != null) { latestCW = d.cwRatio.toFixed(2); cwSub = d.cwRatio >= 1.4 ? "Aesthetic ✓" : "Target ~1.40+"; break; }
-  }
+  for (const m of state.metrics) { const d = computeDerived(m); if (d.cwRatio != null) { latestCW = d.cwRatio.toFixed(2); cwSub = d.cwRatio >= 1.4 ? "Aesthetic ✓" : "Target ~1.40+"; break; } }
 
   document.getElementById("metricStats").innerHTML = `
     <div class="stat-box"><div class="stat-val">${latestW}</div><div class="stat-lbl">Bodyweight</div><div class="stat-sub">${deltaW}</div></div>
@@ -2056,7 +2943,6 @@ function renderMetrics() {
     <div class="stat-box"><div class="stat-val">${latestCW}</div><div class="stat-lbl">Chest / Waist</div><div class="stat-sub">${cwSub}</div></div>
   `;
 
-  // Metric trend chart pills
   document.getElementById("metricChartPills").innerHTML = METRIC_SERIES.map(s =>
     `<button class="m-pill ${activeMetricChart===s.key?'active':''}" onclick="setMetricChart('${s.key}')">${s.label}</button>`
   ).join("");
@@ -2069,7 +2955,6 @@ function renderMetrics() {
   }).filter(Boolean).slice(-14);
   document.getElementById("metricTrendChart").innerHTML = buildLineSVG(pts, seriesMeta.color, seriesMeta.unit);
 
-  // Habits 7-day averages
   const recent7 = state.habits.slice(0, 7);
   const avg = (k, dec=0) => {
     const vals = recent7.map(h => h[k]).filter(v => v != null);
@@ -2085,50 +2970,41 @@ function renderMetrics() {
   `;
 
   const hList = document.getElementById("habitsList");
-  if (!state.habits.length) {
-    hList.innerHTML = `<div style="color:var(--muted);font-size:12.5px;">No daily check-ins yet.</div>`;
-  } else {
-    hList.innerHTML = state.habits.slice(0, 10).map(h => {
-      const parts = [];
-      if (h.protein != null) parts.push(`${h.protein}g protein`);
-      if (h.cals != null) parts.push(`${h.cals} kcal`);
-      if (h.water != null) parts.push(`${h.water}L water`);
-      if (h.sleep != null) parts.push(`${h.sleep}h sleep`);
-      if (h.steps != null) parts.push(`${h.steps.toLocaleString()} steps`);
-      if (h.cardio != null) parts.push(`${h.cardio}m cardio`);
-      return `<div class="list-item"><div><strong>${h.date}</strong><span>${parts.join(" • ")}</span></div><button class="del-btn" onclick="deleteHabit(${h.id})">Delete</button></div>`;
-    }).join("");
-  }
+  hList.innerHTML = !state.habits.length
+    ? `<div style="color:var(--muted);font-size:12.5px;">No daily check-ins yet.</div>`
+    : state.habits.slice(0, 10).map(h => {
+        const parts = [];
+        if (h.protein != null) parts.push(`${h.protein}g protein`);
+        if (h.cals != null) parts.push(`${h.cals} kcal`);
+        if (h.water != null) parts.push(`${h.water}L water`);
+        if (h.sleep != null) parts.push(`${h.sleep}h sleep`);
+        if (h.steps != null) parts.push(`${h.steps.toLocaleString()} steps`);
+        if (h.cardio != null) parts.push(`${h.cardio}m cardio`);
+        return `<div class="list-item"><div><strong>${h.date}</strong><span>${parts.join(" • ")}</span></div><button class="del-btn" onclick="deleteHabit(${h.id})">Delete</button></div>`;
+      }).join("");
 
-  // Body measurements history
   const mList = document.getElementById("metricsList");
-  if (!state.metrics.length) {
-    mList.innerHTML = `<div style="color:var(--muted);font-size:12.5px;">No body measurements recorded yet.</div>`;
-  } else {
-    mList.innerHTML = state.metrics.map(m => {
-      const d = computeDerived(m);
-      const parts = [];
-      if (m.weight != null) parts.push(`Weight: ${m.weight}kg`);
-      if (m.bf != null) parts.push(`BF: ${m.bf}%`);
-      if (d.lbm != null) parts.push(`LBM: ${d.lbm}kg`);
-      if (m.waist != null) parts.push(`Waist: ${m.waist}cm`);
-      if (m.chest != null) parts.push(`Chest: ${m.chest}cm`);
-      if (m.shoulders != null) parts.push(`Shoulders: ${m.shoulders}cm`);
-      if (m.arms != null) parts.push(`Arms: ${m.arms}cm`);
-      if (m.thighs != null) parts.push(`Thighs: ${m.thighs}cm`);
-      if (m.calves != null) parts.push(`Calves: ${m.calves}cm`);
-      if (d.vtaper != null) parts.push(`V-Taper: ${d.vtaper}`);
-      return `<div class="list-item"><div><strong>${m.date}</strong><span>${parts.join(" • ")}</span></div><button class="del-btn" onclick="deleteMetric(${m.id})">Delete</button></div>`;
-    }).join("");
-  }
+  mList.innerHTML = !state.metrics.length
+    ? `<div style="color:var(--muted);font-size:12.5px;">No body measurements recorded yet.</div>`
+    : state.metrics.map(m => {
+        const d = computeDerived(m);
+        const parts = [];
+        if (m.weight != null) parts.push(`Weight: ${m.weight}kg`);
+        if (m.bf != null) parts.push(`BF: ${m.bf}%`);
+        if (d.lbm != null) parts.push(`LBM: ${d.lbm}kg`);
+        if (m.waist != null) parts.push(`Waist: ${m.waist}cm`);
+        if (m.chest != null) parts.push(`Chest: ${m.chest}cm`);
+        if (m.shoulders != null) parts.push(`Shoulders: ${m.shoulders}cm`);
+        if (m.arms != null) parts.push(`Arms: ${m.arms}cm`);
+        if (m.thighs != null) parts.push(`Thighs: ${m.thighs}cm`);
+        if (m.calves != null) parts.push(`Calves: ${m.calves}cm`);
+        if (d.vtaper != null) parts.push(`V-Taper: ${d.vtaper}`);
+        return `<div class="list-item"><div><strong>${m.date}</strong><span>${parts.join(" • ")}</span></div><button class="del-btn" onclick="deleteMetric(${m.id})">Delete</button></div>`;
+      }).join("");
 }
 
 /* ANALYTICS & LOGS TAB */
-function deleteLog(id) {
-  state.logs = state.logs.filter(l => l.id !== id);
-  persistState();
-  renderLogs();
-}
+function deleteLog(id) { state.logs = state.logs.filter(l => l.id !== id); persistState(); renderLogs(); }
 
 function renderLogs() {
   const totalSessions = state.logs.length;
@@ -2144,7 +3020,6 @@ function renderLogs() {
     <div class="stat-box"><div class="stat-val">${prCount}</div><div class="stat-lbl">Tracked PRs</div></div>
   `;
 
-  // Populate exercise selector dropdown
   const sel = document.getElementById("progExerciseSelect");
   const prevSel = sel.value;
   sel.innerHTML = PROGRAM.map(d =>
@@ -2154,50 +3029,41 @@ function renderLogs() {
     ).join("") +
     `</optgroup>`
   ).join("");
-  if (prevSel && EXERCISE_LOOKUP[prevSel]) sel.value = prevSel;
+  if (prevSel && getAnyExerciseById(prevSel)) sel.value = prevSel;
   renderExerciseProgression();
 
-  // PR Wall
   const prWall = document.getElementById("prWall");
   const prList = Object.values(prs).sort((a, b) => b.best1rm - a.best1rm);
-  if (!prList.length) {
-    prWall.innerHTML = `<div style="color:var(--muted);font-size:12.5px;">Complete a weighted workout session to populate your Personal Records Wall.</div>`;
-  } else {
-    prWall.innerHTML = prList.map(p => `
-      <div class="pr-card">
-        <div class="pr-card-title"><span>${p.name}</span><span style="color:#fcd34d;">🏆 ${p.best1rm} kg 1RM</span></div>
-        <div class="pr-card-stats">Max Weight: <strong>${p.maxWeight} kg</strong> (${p.maxWeightDate}) • Best Vol: <strong>${p.bestVol.toLocaleString()} kg</strong></div>
-      </div>
-    `).join("");
-  }
-
-  // Session history
-  const list = document.getElementById("logsList");
-  if (!state.logs.length) {
-    list.innerHTML = `<div style="color:var(--muted);font-size:12.5px;">No completed sessions logged yet. Finish a workout on the Workout tab and tap "Complete & Log".</div>`;
-  } else {
-    list.innerHTML = state.logs.map(l => {
-      const details = (l.exercises || []).map(e => {
-        const setTxt = (e.sets || [])
-          .filter(s => s.weight || s.reps)
-          .map(s => `${s.weight ? s.weight + '×' : ''}${s.reps}${s.rpe ? '@'+s.rpe : ''}`)
-          .join(", ");
-        if (!setTxt) return "";
-        return `<div style="font-size:11.5px;color:#cbd5e1;margin-top:3px;"><strong style="display:inline;color:#67e8f9;font-size:11.5px;">${e.name}:</strong> ${setTxt}${e.volume ? ` <span style="color:#94a3b8;">(${e.volume} kg)</span>` : ''}</div>`;
-      }).filter(Boolean).join("");
-
-      return `
-        <div class="list-item">
-          <div style="flex:1;min-width:0;">
-            <strong>${l.date} — Day 0${l.day}: ${l.title}</strong>
-            <span>Cycle ${l.cycle} • ${l.setsDone || 0}/${l.setsTotal || 0} sets • ${(l.totalVolume || 0).toLocaleString()} kg volume</span>
-            ${details}
-          </div>
-          <button class="del-btn" onclick="deleteLog(${l.id})">Delete</button>
+  prWall.innerHTML = !prList.length
+    ? `<div style="color:var(--muted);font-size:12.5px;">Complete a weighted workout session to populate your Personal Records Wall.</div>`
+    : prList.map(p => `
+        <div class="pr-card">
+          <div class="pr-card-title"><span>${p.name}</span><span style="color:#fcd34d;">🏆 ${p.best1rm} kg 1RM</span></div>
+          <div class="pr-card-stats">Max Weight: <strong>${p.maxWeight} kg</strong> (${p.maxWeightDate}) • Best Vol: <strong>${p.bestVol.toLocaleString()} kg</strong></div>
         </div>
-      `;
-    }).join("");
-  }
+      `).join("");
+
+  const list = document.getElementById("logsList");
+  list.innerHTML = !state.logs.length
+    ? `<div style="color:var(--muted);font-size:12.5px;">No completed sessions logged yet. Finish a workout on the Workout tab and tap "Complete & Log".</div>`
+    : state.logs.map(l => {
+        const details = (l.exercises || []).map(e => {
+          const setTxt = (e.sets || []).filter(s => s.weight || s.reps)
+            .map(s => `${s.weight ? s.weight + '×' : ''}${s.reps}${s.rpe ? '@'+s.rpe : ''}`).join(", ");
+          if (!setTxt) return "";
+          return `<div style="font-size:11.5px;color:#cbd5e1;margin-top:3px;"><strong style="display:inline;color:#67e8f9;font-size:11.5px;">${e.name}:</strong> ${setTxt}${e.volume ? ` <span style="color:#94a3b8;">(${e.volume} kg)</span>` : ''}</div>`;
+        }).filter(Boolean).join("");
+        return `
+          <div class="list-item">
+            <div style="flex:1;min-width:0;">
+              <strong>${l.date} — Day 0${l.day}: ${l.title}</strong>
+              <span>Cycle ${l.cycle} • ${l.setsDone || 0}/${l.setsTotal || 0} sets • ${(l.totalVolume || 0).toLocaleString()} kg${l.estKcal ? ' • ~'+l.estKcal+' kcal' : ''}</span>
+              ${details}
+            </div>
+            <button class="del-btn" onclick="deleteLog(${l.id})">Delete</button>
+          </div>
+        `;
+      }).join("");
 }
 
 function renderExerciseProgression() {
@@ -2283,11 +3149,8 @@ function nativeOrBrowserDownload(filename, content, mimeType) {
   const blob = new Blob([content], { type: mimeType });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   showToast(`Downloaded ${filename}`);
 }
@@ -2303,9 +3166,7 @@ function copyBackupJSON() {
     navigator.clipboard.writeText(payload).then(() => showToast("Backup JSON copied!"));
   } else {
     const box = document.getElementById("restorePasteBox");
-    box.value = payload;
-    box.select();
-    document.execCommand("copy");
+    box.value = payload; box.select(); document.execCommand("copy");
     showToast("Backup JSON copied!");
   }
 }
@@ -2316,8 +3177,7 @@ function exportLogsCSV() {
     (l.exercises || []).forEach(e => {
       const sets = e.sets && e.sets.length ? e.sets : [{ weight: e.weight||"", reps: e.reps||"", rpe: "", done: true }];
       sets.forEach((s, idx) => {
-        const w = parseFloat(s.weight) || 0;
-        const r = parseFloat(s.reps) || 0;
+        const w = parseFloat(s.weight) || 0, r = parseFloat(s.reps) || 0;
         rows.push([
           l.date, l.cycle, l.day, l.title, e.name, idx + 1, s.weight, s.reps, s.rpe || "",
           s.done ? "Yes" : "No", w && r ? Math.round(w*r) : "", w && r ? calc1RM(w, r) : "", e.note || ""
@@ -2348,15 +3208,12 @@ function applyRestoredJSON(raw) {
     if (!parsed || typeof parsed !== "object" || !("cycle" in parsed)) throw new Error("Invalid");
     openConfirmModal(
       "Restore Backup",
-      "Replace your current workout logs, set history, and body metrics with this backup?",
+      "Replace your current workout logs, set history, custom MoveKit demo links, and body metrics with this backup?",
       () => {
         state = migrateState(parsed);
         uiChartOpen = state.settings.showCharts !== false;
         persistState();
-        renderWorkout();
-        renderMetrics();
-        renderLogs();
-        syncSettingsUI();
+        renderWorkout(); renderMetrics(); renderLogs(); syncSettingsUI();
         showToast("Backup restored successfully!");
       }
     );
@@ -2387,10 +3244,7 @@ function askFactoryReset() {
     () => {
       state = defaultState();
       persistState();
-      renderWorkout();
-      renderMetrics();
-      renderLogs();
-      syncSettingsUI();
+      renderWorkout(); renderMetrics(); renderLogs(); syncSettingsUI();
       showToast("All data reset");
     }
   );
@@ -2405,22 +3259,15 @@ function closeTimerModal() { document.getElementById("timerModal").classList.rem
 function quickRest(sec) { startTimer(sec); openTimerModal(); }
 
 function formatSec(s) {
-  const m = String(Math.floor(s / 60)).padStart(2, "0");
-  const r = String(s % 60).padStart(2, "0");
-  return `${m}:${r}`;
+  return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 }
 
 function updateTimerUI() {
   document.getElementById("timerDisplay").textContent = formatSec(timerSeconds);
   const btn = document.getElementById("timerTriggerBtn");
   const lbl = document.getElementById("timerHeaderLabel");
-  if (timerInterval) {
-    btn.classList.add("active-timer");
-    lbl.textContent = formatSec(timerSeconds);
-  } else {
-    btn.classList.remove("active-timer");
-    lbl.textContent = "Rest";
-  }
+  if (timerInterval) { btn.classList.add("active-timer"); lbl.textContent = formatSec(timerSeconds); }
+  else { btn.classList.remove("active-timer"); lbl.textContent = "Rest"; }
 }
 
 function playBeep() {
@@ -2429,14 +3276,11 @@ function playBeep() {
     [0, 0.22].forEach(offset => {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
-      osc.type = "sine";
-      osc.frequency.value = 880;
+      osc.type = "sine"; osc.frequency.value = 880;
       gain.gain.setValueAtTime(0.25, ctx.currentTime + offset);
       gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.18);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(ctx.currentTime + offset);
-      osc.stop(ctx.currentTime + offset + 0.19);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + offset); osc.stop(ctx.currentTime + offset + 0.19);
     });
   } catch (e) {}
 }
@@ -2447,11 +3291,8 @@ function startTimer(sec) {
   timerInterval = setInterval(() => {
     timerSeconds -= 1;
     if (timerSeconds <= 0) {
-      timerSeconds = 0;
-      clearInterval(timerInterval);
-      timerInterval = null;
-      playBeep();
-      showToast("Rest complete — next set!");
+      timerSeconds = 0; clearInterval(timerInterval); timerInterval = null;
+      playBeep(); showToast("Rest complete — next set!");
     }
     updateTimerUI();
   }, 1000);
@@ -2460,20 +3301,15 @@ function startTimer(sec) {
 
 function addTimer(sec) {
   timerSeconds += sec;
-  if (!timerInterval) startTimer(timerSeconds);
-  else updateTimerUI();
+  if (!timerInterval) startTimer(timerSeconds); else updateTimerUI();
 }
+function stopTimer() { clearInterval(timerInterval); timerInterval = null; timerSeconds = 30; updateTimerUI(); }
 
-function stopTimer() {
-  clearInterval(timerInterval);
-  timerInterval = null;
-  timerSeconds = 30;
-  updateTimerUI();
-}
-
-// Init
+// Startup
 renderWorkout();
 syncSettingsUI();
+requestNativeCacheStatus();
+loadMoveKitCatalog(true);
 </script>
 </body>
 </html>

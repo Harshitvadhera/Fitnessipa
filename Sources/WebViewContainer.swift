@@ -9,16 +9,27 @@ struct WebViewContainer: UIViewRepresentable {
 
     func makeUIView(context: Context) -> WKWebView {
         let contentController = WKUserContentController()
-        contentController.add(context.coordinator, name: "nativeStorage")
-        contentController.add(context.coordinator, name: "nativeExport")
-        contentController.add(context.coordinator, name: "nativePrint")
+        let handlers = [
+            "nativeStorage",
+            "nativeExport",
+            "nativePrint",
+            "movekitSyncCatalog",
+            "movekitCacheExercise",
+            "movekitBatchDownload",
+            "movekitCancelBatch",
+            "movekitClearMedia",
+            "movekitGetCacheStatus"
+        ]
+        handlers.forEach { contentController.add(context.coordinator, name: $0) }
 
-        // Pre-inject persisted state via UTF-8 Base64 before page JS executes (safe for emojis, quotes, newlines)
         if let savedJSON = Coordinator.loadPersistedState(),
            let data = savedJSON.data(using: .utf8) {
             let b64 = data.base64EncodedString()
-            let scriptSource = "window.__IOS_INITIAL_STATE_B64__ = '\(b64)';"
+            let scriptSource = "window.__IOS_INITIAL_STATE_B64__ = '\(b64)'; window.__IS_NATIVE_IOS__ = true;"
             let userScript = WKUserScript(source: scriptSource, injectionTime: .atDocumentStart, forMainFrameOnly: true)
+            contentController.addUserScript(userScript)
+        } else {
+            let userScript = WKUserScript(source: "window.__IS_NATIVE_IOS__ = true;", injectionTime: .atDocumentStart, forMainFrameOnly: true)
             contentController.addUserScript(userScript)
         }
 
@@ -26,6 +37,7 @@ struct WebViewContainer: UIViewRepresentable {
         config.userContentController = contentController
         config.allowsInlineMediaPlayback = true
         config.mediaTypesRequiringUserActionForPlayback = []
+        config.setURLSchemeHandler(context.coordinator.schemeHandler, forURLScheme: "movekit")
 
         let webView = WKWebView(frame: .zero, configuration: config)
         webView.isOpaque = false
@@ -36,9 +48,8 @@ struct WebViewContainer: UIViewRepresentable {
         webView.uiDelegate = context.coordinator
         context.coordinator.webView = webView
 
-        if let indexURL = Bundle.main.url(forResource: "index", withExtension: "html", subdirectory: "Web")
-            ?? Bundle.main.url(forResource: "index", withExtension: "html") {
-            webView.loadFileURL(indexURL, allowingReadAccessTo: indexURL.deletingLastPathComponent())
+        if let appURL = URL(string: "movekit://app/index.html") {
+            webView.load(URLRequest(url: appURL))
         }
 
         return webView
@@ -48,6 +59,7 @@ struct WebViewContainer: UIViewRepresentable {
 
     class Coordinator: NSObject, WKScriptMessageHandler, WKNavigationDelegate, WKUIDelegate {
         weak var webView: WKWebView?
+        let schemeHandler = MoveKitSchemeHandler()
 
         static var stateFileURL: URL {
             let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
@@ -68,6 +80,20 @@ struct WebViewContainer: UIViewRepresentable {
             try? jsonString.write(to: stateFileURL, atomically: true, encoding: .utf8)
         }
 
+        private func callJS(_ script: String) {
+            DispatchQueue.main.async {
+                self.webView?.evaluateJavaScript(script, completionHandler: nil)
+            }
+        }
+
+        private func jsonLiteral(_ obj: Any) -> String {
+            guard let data = try? JSONSerialization.data(withJSONObject: obj),
+                  let str = String(data: data, encoding: .utf8) else {
+                return "{}"
+            }
+            return str
+        }
+
         func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
             switch message.name {
             case "nativeStorage":
@@ -85,18 +111,84 @@ struct WebViewContainer: UIViewRepresentable {
                 let jobName = (message.body as? String) ?? "Aesthetic Mode ON Workout Guide"
                 presentPrintDialog(jobName: jobName)
 
+            case "movekitGetCacheStatus":
+                DispatchQueue.global(qos: .userInitiated).async {
+                    let status = MoveKitMediaStore.shared.cacheStatus()
+                    self.callJS("window.__onMoveKitCacheStatus && window.__onMoveKitCacheStatus(\(self.jsonLiteral(status)));")
+                }
+
+            case "movekitSyncCatalog":
+                Task {
+                    do {
+                        let count = try await MoveKitMediaStore.shared.syncCatalog()
+                        self.callJS("window.__onMoveKitCatalogSynced && window.__onMoveKitCatalogSynced(true, \(count));")
+                    } catch {
+                        self.callJS("window.__onMoveKitCatalogSynced && window.__onMoveKitCatalogSynced(false, 0);")
+                    }
+                }
+
+            case "movekitCacheExercise":
+                guard let dict = message.body as? [String: Any],
+                      let slug = dict["slug"] as? String else { return }
+                let preview = dict["preview"] as? String
+                let poster = dict["poster"] as? String
+                let includeVideo = (dict["includeVideo"] as? Bool) ?? true
+                Task {
+                    let (gotV, gotP) = await MoveKitMediaStore.shared.cacheSingleExercise(
+                        slug: slug,
+                        previewURL: preview,
+                        posterURL: poster,
+                        includeVideo: includeVideo
+                    )
+                    let bytes = (MoveKitMediaStore.shared.cacheStatus()["totalBytes"] as? Int64) ?? 0
+                    let payload: [String: Any] = [
+                        "slug": MoveKitMediaStore.shared.sanitizeSlug(slug),
+                        "hasVideo": gotV,
+                        "hasPoster": gotP,
+                        "totalBytes": bytes
+                    ]
+                    self.callJS("window.__onMoveKitMediaCached && window.__onMoveKitMediaCached(\(self.jsonLiteral(payload)));")
+                }
+
+            case "movekitBatchDownload":
+                guard let dict = message.body as? [String: Any],
+                      let items = dict["items"] as? [[String: String]] else { return }
+                let includeVideos = (dict["includeVideos"] as? Bool) ?? true
+                MoveKitMediaStore.shared.startBatchDownload(items: items, includeVideos: includeVideos) { completed, total, failed, totalBytes, done, cancelled in
+                    let payload: [String: Any] = [
+                        "completed": completed,
+                        "total": total,
+                        "failed": failed,
+                        "totalBytes": totalBytes,
+                        "done": done,
+                        "cancelled": cancelled
+                    ]
+                    self.callJS("window.__onMoveKitBatchProgress && window.__onMoveKitBatchProgress(\(self.jsonLiteral(payload)));")
+                    if done {
+                        let status = MoveKitMediaStore.shared.cacheStatus()
+                        self.callJS("window.__onMoveKitCacheStatus && window.__onMoveKitCacheStatus(\(self.jsonLiteral(status)));")
+                    }
+                }
+
+            case "movekitCancelBatch":
+                MoveKitMediaStore.shared.cancelBatch()
+
+            case "movekitClearMedia":
+                DispatchQueue.global(qos: .userInitiated).async {
+                    MoveKitMediaStore.shared.clearMediaCache()
+                    let status = MoveKitMediaStore.shared.cacheStatus()
+                    self.callJS("window.__onMoveKitCacheStatus && window.__onMoveKitCacheStatus(\(self.jsonLiteral(status)));")
+                }
+
             default:
                 break
             }
         }
 
-        // MARK: - WKUIDelegate (Native iOS Alert / Confirm / Prompt support)
+        // MARK: - WKUIDelegate
         func webView(_ webView: WKWebView, runJavaScriptAlertPanelWithMessage message: String, initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping () -> Void) {
             DispatchQueue.main.async {
-                guard let vc = self.topViewController() else {
-                    completionHandler()
-                    return
-                }
+                guard let vc = self.topViewController() else { completionHandler(); return }
                 let alert = UIAlertController(title: "Aesthetic Mode", message: message, preferredStyle: .alert)
                 alert.addAction(UIAlertAction(title: "OK", style: .default) { _ in completionHandler() })
                 vc.present(alert, animated: true)
@@ -105,10 +197,7 @@ struct WebViewContainer: UIViewRepresentable {
 
         func webView(_ webView: WKWebView, runJavaScriptConfirmPanelWithMessage message: String, initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping (Bool) -> Void) {
             DispatchQueue.main.async {
-                guard let vc = self.topViewController() else {
-                    completionHandler(false)
-                    return
-                }
+                guard let vc = self.topViewController() else { completionHandler(false); return }
                 let alert = UIAlertController(title: "Confirm", message: message, preferredStyle: .alert)
                 alert.addAction(UIAlertAction(title: "Cancel", style: .cancel) { _ in completionHandler(false) })
                 alert.addAction(UIAlertAction(title: "Confirm", style: .destructive) { _ in completionHandler(true) })
@@ -118,10 +207,7 @@ struct WebViewContainer: UIViewRepresentable {
 
         func webView(_ webView: WKWebView, runJavaScriptTextInputPanelWithPrompt prompt: String, defaultText: String?, initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping (String?) -> Void) {
             DispatchQueue.main.async {
-                guard let vc = self.topViewController() else {
-                    completionHandler(nil)
-                    return
-                }
+                guard let vc = self.topViewController() else { completionHandler(nil); return }
                 let alert = UIAlertController(title: "Aesthetic Mode", message: prompt, preferredStyle: .alert)
                 alert.addTextField { $0.text = defaultText }
                 alert.addAction(UIAlertAction(title: "Cancel", style: .cancel) { _ in completionHandler(nil) })
