@@ -1,6 +1,15 @@
 #!/bin/bash
 set -euo pipefail
 
+echo "==> Fetching latest MoveKit 697-exercise database (CC BY 4.0)..."
+if curl -fsSL "https://cdn.jsdelivr.net/gh/movekit-dev/exercise-database@main/data/exercises.json" -o Web/movekit-exercises.json.tmp; then
+  mv Web/movekit-exercises.json.tmp Web/movekit-exercises.json
+  echo "    Bundled Web/movekit-exercises.json ($(wc -c < Web/movekit-exercises.json) bytes)"
+else
+  rm -f Web/movekit-exercises.json.tmp
+  echo "    Offline build detected — using bundled fallback (sync inside app when online)."
+fi
+
 echo "==> Checking XcodeGen..."
 if ! command -v xcodegen >/dev/null 2>&1; then
   echo "Installing XcodeGen via Homebrew..."
